@@ -1,0 +1,1100 @@
+{
+  "schema_version": "2.0",
+  "cinema_ir_version": "1.0",
+  "generated_at": "2026-11-27T18:00:00Z",
+  "product_name": "ShotRig Shot Deconstructor",
+  "zero_retention_notice": "Uploaded clips stream directly to multimodal inference without disk persistence on ShotRig servers and are deleted immediately after deconstruction completes.",
+  "pricing_tiers": [
+    {
+      "plan_code": "free",
+      "display_name": "Free Preview",
+      "price_usd": 0.0,
+      "billing_label": "No login required",
+      "shot_audits_quota": "1 Shot Audit / IP / 24h",
+      "unit_price_label": "USD 0.00 / audit",
+      "max_file_mb": 50,
+      "max_local_duration_sec": 90,
+      "max_youtube_duration_sec": 90,
+      "exports_allowed": [
+        "Full 8-dimension Cinema IR on-screen preview",
+        "5 target-model compiled prompts (single-shot copy)",
+        "12 curated zero-upload film blueprints forever free"
+      ],
+      "is_recommended": false
+    },
+    {
+      "plan_code": "starter",
+      "display_name": "Starter Pass",
+      "price_usd": 9.0,
+      "billing_label": "One-time pass (valid 12 months)",
+      "shot_audits_quota": "12 Shot Audits",
+      "unit_price_label": "USD 0.75 / audit",
+      "max_file_mb": 95,
+      "max_local_duration_sec": 300,
+      "max_youtube_duration_sec": 600,
+      "exports_allowed": [
+        "Full 8-dimension Cinema IR JSON download",
+        "Injection-safe production CSV shot sheet",
+        "Standard Director Shot Sheet PDF",
+        "All 5 target-model compilers"
+      ],
+      "is_recommended": false
+    },
+    {
+      "plan_code": "director",
+      "display_name": "Director Pack",
+      "price_usd": 24.0,
+      "billing_label": "One-time pass (never expires)",
+      "shot_audits_quota": "50 Shot Audits",
+      "unit_price_label": "USD 0.48 / audit",
+      "max_file_mb": 95,
+      "max_local_duration_sec": 300,
+      "max_youtube_duration_sec": 600,
+      "exports_allowed": [
+        "Everything in Starter Pass",
+        "White-label Director Shot Sheet PDF (zero watermark)",
+        "Priority inference queue",
+        "Direct Cost Terminal budget pre-fill export"
+      ],
+      "is_recommended": true
+    },
+    {
+      "plan_code": "studio_monthly",
+      "display_name": "Studio Monthly",
+      "price_usd": 49.0,
+      "billing_label": "Monthly subscription (USD 468/yr annual option)",
+      "shot_audits_quota": "160 Shot Audits / month",
+      "unit_price_label": "USD 0.306 / audit",
+      "max_file_mb": 95,
+      "max_local_duration_sec": 300,
+      "max_youtube_duration_sec": 600,
+      "exports_allowed": [
+        "Everything in Director Pack",
+        "3-seat concurrent shared Pass Key",
+        "Weekly Lab Production & Rights Brief",
+        "Priority Partner Benchmark scheduling + Stripe Invoice"
+      ],
+      "is_recommended": false
+    }
+  ],
+  "dimensions": [
+    {
+      "dim_id": "shot_sequence_timing",
+      "order": 1,
+      "title": "Shot Sequence & Action Timing",
+      "purpose": "Segment the clip into 2-5 second physical beats with explicit start/end postures and cut logic.",
+      "fields": [
+        "duration_sec",
+        "aspect_ratio",
+        "beats[]",
+        "cut_type"
+      ],
+      "anti_slop_guardrail": "Never summarize a multi-beat sequence into one vague verb; specify what changes at each timestamp."
+    },
+    {
+      "dim_id": "camera_optical_psychology",
+      "order": 2,
+      "title": "Camera & Optical Psychology",
+      "purpose": "Translate lens feel and movement into visible optical behavior rather than empty gear jargon.",
+      "fields": [
+        "shot_size",
+        "angle",
+        "pov_mode",
+        "optical_behavior",
+        "primary_camera_move"
+      ],
+      "anti_slop_guardrail": "Strictly distinguish physical dolly-in from telephoto zoom-in; restrict each clip to one primary camera move."
+    },
+    {
+      "dim_id": "screen_direction_topology",
+      "order": 3,
+      "title": "Screen Direction & Spatial Topology",
+      "purpose": "Lock 180-degree axis alignment, entry/exit screen edges, and fixed room or street landmarks.",
+      "fields": [
+        "screen_direction",
+        "axis_side",
+        "spatial_landmarks[]"
+      ],
+      "anti_slop_guardrail": "Anchor reverse shots to verifiable floor-plan geometry so background landmarks cannot teleport with the lens."
+    },
+    {
+      "dim_id": "ownership_state_anchors",
+      "order": 4,
+      "title": "Subject, Prop Ownership & State Anchors",
+      "purpose": "Bind exact character count, left/right hand prop ownership, and persistent wear/wetness states.",
+      "fields": [
+        "character_count_lock",
+        "ownership_bindings[]",
+        "state_variants[]",
+        "asset_slot_map[]"
+      ],
+      "anti_slop_guardrail": "State who holds what and which surface condition must NOT reset across cuts before writing wardrobe adjectives."
+    },
+    {
+      "dim_id": "lighting_color_realism",
+      "order": 5,
+      "title": "Lighting Motivation, Color & Surface Realism",
+      "purpose": "Define key-light direction, color contrast anchor, exposure floor, and scale-matched skin texture.",
+      "fields": [
+        "key_light_motivation",
+        "color_palette_anchor",
+        "exposure_contrast_note",
+        "surface_texture_budget"
+      ],
+      "anti_slop_guardrail": "Match skin detail to optical distance; never demand microscopic pores on medium shots or flat synthetic fill."
+    },
+    {
+      "dim_id": "six_layer_soundscape",
+      "order": 6,
+      "title": "6-Layer Soundscape & Acoustic Separation",
+      "purpose": "Separate dialogue lock, <=2 foreground foley sources, continuous room tone, music cues, and sound cuts.",
+      "fields": [
+        "dialogue_policy",
+        "foreground_sfx[]",
+        "room_tone_ambience",
+        "music_cue",
+        "audio_transition"
+      ],
+      "anti_slop_guardrail": "Cap foreground sound elements at two simultaneous sources; explicit silence still requires room tone."
+    },
+    {
+      "dim_id": "negative_performance_locks",
+      "order": 7,
+      "title": "Negative Performance & Anti-Drift Locks",
+      "purpose": "Write checkable line-by-line prohibitions that stop cloning, unrequested dialogue, and caption overlays.",
+      "fields": [
+        "character_restraints[]",
+        "anti_cloning_and_reset[]",
+        "clean_frame_deliverable",
+        "style_exclusions[]"
+      ],
+      "anti_slop_guardrail": "Every prohibition must be visually or audibly verifiable in the output frame; cut vague negative adjectives."
+    },
+    {
+      "dim_id": "production_feasibility_bridge",
+      "order": 8,
+      "title": "Production Feasibility & Cost Risk Diagnostics",
+      "purpose": "Map detected shot difficulty onto ShotRig's live production index and flag hard model ceilings.",
+      "fields": [
+        "complexity_tier",
+        "expected_gens_per_min_band",
+        "model_boundary_warnings[]",
+        "recommended_next_action"
+      ],
+      "anti_slop_guardrail": "Flag lip-sync limits, >15s split points, and >12 asset ceilings upfront before the crew burns paid renders."
+    }
+  ],
+  "model_compilers": [
+    {
+      "model_slug": "seedance-2-5",
+      "display_name": "Seedance 2.5",
+      "max_duration_sec": 15,
+      "max_ref_assets": 12,
+      "supports_negative_prompt": false,
+      "supports_native_audio": true,
+      "lip_sync_reliability": "post_sync_recommended",
+      "syntax_style": "Cohesive natural prose (50-200 words) with explicit 0-3s / 3-6s beats, @image_N role tags, and inline negative locks.",
+      "formatting_rules": [
+        "Keep total combined references (images + videos + audio) <= 12.",
+        "Use explicit second-by-second timeline beats for clips between 7s and 15s.",
+        "Auto-split sequences >15s with DIRECT EXTEND + inherit FINAL FRAME continuation headers.",
+        "Allow only one primary camera movement per clip."
+      ],
+      "hard_boundary_warnings": [
+        "15-second hard ceiling per pass; longer shots require tail-frame continuation.",
+        "Generation-stage lip-sync is imprecise on close-up dialogue; favor side/OTS angles or external lip-sync.",
+        "In-platform resolution upscaling can only be applied once in the fixed post order."
+      ]
+    },
+    {
+      "model_slug": "kling-3-0",
+      "display_name": "Kling v3.0",
+      "max_duration_sec": 10,
+      "max_ref_assets": 7,
+      "supports_negative_prompt": true,
+      "supports_native_audio": true,
+      "lip_sync_reliability": "partial_caution",
+      "syntax_style": "Subject + physical motion trajectory + camera move + lighting in positive prompt; anti-drift locks split into Negative Prompt.",
+      "formatting_rules": [
+        "Keep clip duration to 5s or 10s intervals.",
+        "Extract character restraints, cloning bans, and overlay bans into the dedicated Negative Prompt box.",
+        "Describe physical momentum and start/end positions rather than abstract mood labels."
+      ],
+      "hard_boundary_warnings": [
+        "Free tier outputs are watermarked and barred from commercial delivery.",
+        "Complex multi-prop handoffs benefit from 5-second beat isolation before stitching."
+      ]
+    },
+    {
+      "model_slug": "veo-3",
+      "display_name": "Google Veo 3",
+      "max_duration_sec": 8,
+      "max_ref_assets": 3,
+      "supports_negative_prompt": false,
+      "supports_native_audio": true,
+      "lip_sync_reliability": "native_strong",
+      "syntax_style": "Rich visual-optical phrasing paired with explicit native dialogue, room tone, and foley cues inside an 8-second arc.",
+      "formatting_rules": [
+        "Design around the 8-second native cinema clip window at 24fps.",
+        "Keep full 6-layer acoustic cues (explicit dialogue quotes, <=2 foley sounds, room tone, music silence).",
+        "Translate focal length into visible spatial compression and depth-of-field separation."
+      ],
+      "hard_boundary_warnings": [
+        "Standard Vertex AI pricing (~USD 0.40/s with audio) makes unguided retries expensive; lock beats first.",
+        "Outputs carry C2PA Content Credentials."
+      ]
+    },
+    {
+      "model_slug": "runway-gen-4",
+      "display_name": "Runway Gen-4",
+      "max_duration_sec": 10,
+      "max_ref_assets": 3,
+      "supports_negative_prompt": false,
+      "supports_native_audio": false,
+      "lip_sync_reliability": "post_sync_recommended",
+      "syntax_style": "Lean motion-first directive (subject action + camera trajectory) paired with a separate Keyframe Reference brief.",
+      "formatting_rules": [
+        "Strip static wardrobe and environment bloat into the Keyframe Reference note.",
+        "Focus video prompt text strictly on motion vectors, speed, and lighting shifts.",
+        "Generate audio externally and mix in NLE."
+      ],
+      "hard_boundary_warnings": [
+        "No native synchronized audio track; budget external SFX/VO post-production.",
+        "Standard consumer subscriptions allow input training; use Enterprise for NDA client work."
+      ]
+    },
+    {
+      "model_slug": "magi-2",
+      "display_name": "MAGI 2",
+      "max_duration_sec": 30,
+      "max_ref_assets": 20,
+      "supports_negative_prompt": false,
+      "supports_native_audio": true,
+      "lip_sync_reliability": "partial_caution",
+      "syntax_style": "Long-arc continuous timeline prompt (up to 30s) with native multi-layer audio and up to 20 multimodal reference bindings.",
+      "formatting_rules": [
+        "Leverage 15s-30s continuous sequences only when floor-plan landmarks and prop ownership are locked per beat.",
+        "Bind reference roles explicitly when passing multiple character, location, and audio assets (cap 20).",
+        "Include explicit acoustic transitions and silence beats across the full runtime."
+      ],
+      "hard_boundary_warnings": [
+        "Longer 20-30s passes raise waste cost per failed take; validate tricky gestures in 6-8s tests first.",
+        "Verify hosted API data retention terms when using third-party inference routers."
+      ]
+    }
+  ],
+  "curated_samples": [
+    {
+      "sample_id": "sample-01-hitchcock-suspense",
+      "title": "Telephoto Suspense Co-Framing (Unseen Threat)",
+      "cinema_technique": "Hitchcockian Background Reveal & Long-Lens Compression",
+      "duration_sec": 8,
+      "aspect_ratio": "21:9",
+      "complexity_tier": "lean_narrative",
+      "scene_premise": "A lone commuter walks away along a wet twilight avenue while a dark sedan idles sharply closer in the compressed background.",
+      "cinema_ir": {
+        "shot_sequence_timing": {
+          "duration_sec": 8,
+          "beats": [
+            "0-4s: woman walks steadily away on frame-right third",
+            "4-8s: dark sedan headlights click on in compressed far-left background; she never turns around"
+          ]
+        },
+        "camera_optical_psychology": {
+          "shot_size": "Medium Long Shot",
+          "angle": "Eye-level",
+          "optical_behavior": "Strong telephoto spatial compression pulling the distant sedan optically close behind her shoulder; shallow depth softens background headlights",
+          "primary_camera_move": "Locked-off static camera"
+        },
+        "screen_direction_topology": {
+          "screen_direction": "Receding into depth along right sidewalk",
+          "spatial_landmarks": [
+            "Cast-iron streetlamp on right edge",
+            "Wet asphalt curb line",
+            "Closed corner pharmacy awning on left"
+          ]
+        },
+        "ownership_state_anchors": {
+          "character_count_lock": "EXACTLY ONE pedestrian in frame",
+          "ownership_bindings": [
+            "Canvas tote hangs from her left shoulder"
+          ],
+          "state_variants": [
+            "Rain-damp trench coat shoulders stay darkened throughout"
+          ]
+        },
+        "lighting_color_realism": {
+          "key_light_motivation": "Cool sodium-blue dusk ambient with warm distant headlight bloom",
+          "color_palette_anchor": "Desaturated slate blues with single amber headlight cue"
+        },
+        "six_layer_soundscape": {
+          "dialogue_policy": "none",
+          "foreground_sfx": [
+            "Measured heels on wet concrete",
+            "Low distant engine idle"
+          ],
+          "room_tone_ambience": "Thin evening street wind",
+          "music_cue": "Silence"
+        },
+        "negative_performance_locks": {
+          "character_restraints": [
+            "She does not turn her head",
+            "She does not run or look into the lens"
+          ],
+          "clean_frame_deliverable": "No captions, no subtitles, no camera HUD"
+        }
+      },
+      "compiled_prompts": {
+        "seedance-2-5": "Locked-off static telephoto frame, 21:9, 8 seconds. 0-4s: A lone woman in a rain-damp trench coat with a canvas tote on her left shoulder walks steadily away down a wet twilight sidewalk, placed on the frame-right third. Strong optical compression pulls the far street close behind her. 4-8s: On the frame-left background, a dark sedan's amber headlights switch on and hold steady while she keeps walking without turning back. She does not speak, pause, or look at the lens. Cool twilight ambient light, wet asphalt reflections. Audio: steady footsteps on wet concrete, faint engine idle, thin evening wind, no music, no dialogue. No text overlays.",
+        "kling-3-0": "Positive: Static locked-off telephoto shot in 21:9. A lone woman in a rain-damp trench coat carrying a canvas tote on her left shoulder walks away along a wet twilight sidewalk on the right third of frame. Strong optical compression brings a distant dark sedan close in the soft left background; at 4 seconds its amber headlights turn on while she keeps walking calmly ahead. Cool dusk light with wet asphalt reflections. Negative: turning around, extra pedestrians, camera pan, text overlays, captions, anime look.",
+        "veo-3": "Static locked-off 21:9 cinema shot, 8 seconds, 24fps. Strong telephoto spatial compression isolates a lone woman in a damp trench coat walking away on the frame-right third along a wet twilight curb, canvas tote on her left shoulder. In the compressed soft-focus left background, a dark sedan's warm amber headlights flick on at the 4-second mark. She never glances back. Sound: measured footsteps on wet pavement, low distant sedan idle, faint twilight wind, no music, no spoken dialogue.",
+        "runway-gen-4": "Keyframe brief: Woman on right third of wet twilight street, dark sedan soft in far-left background. Motion prompt: Static locked camera. The woman walks steadily deeper down the right sidewalk without turning her head. Halfway through the shot, the distant sedan's warm headlights switch on and reflect lightly across the damp asphalt.",
+        "magi-2": "8-second continuous locked-off 21:9 telephoto shot. 0-4s: One woman in a damp trench coat walks away on the frame-right third, tote on her left shoulder, past a cast-iron streetlamp. Optical compression pulls the left-background dark sedan near. 4-8s: The sedan's amber headlights illuminate while she continues forward without turning. Audio: crisp footsteps on wet concrete, distant engine idle, light wind, complete musical silence. No captions or UI overlays."
+      },
+      "feasibility_warning": "Lean narrative profile (~13-45 gens/min on live index). Avoid adding a camera push here; keeping the tripod static doubles first-pass stability."
+    },
+    {
+      "sample_id": "sample-02-prop-handoff",
+      "title": "Action-Cut Prop Transfer (No-Face Ownership Lock)",
+      "cinema_technique": "Prop Ownership Continuity Across Medium-to-Insert Cut",
+      "duration_sec": 6,
+      "aspect_ratio": "16:9",
+      "complexity_tier": "mid_complexity_short",
+      "scene_premise": "In a dimly lit clinic hallway, a nurse with a striped watchband slips a folded wet ticket into a courier's open coat pocket.",
+      "cinema_ir": {
+        "shot_sequence_timing": {
+          "duration_sec": 6,
+          "beats": [
+            "0-3s: medium side view, nurse in white sleeve holds folded damp blue ticket in right hand",
+            "3-6s: tight insert cut on hands only, striped watchband hand tucks the single ticket into courier's dark wool pocket"
+          ]
+        },
+        "camera_optical_psychology": {
+          "shot_size": "Medium Shot cutting to Tight Insert",
+          "angle": "Eye-level",
+          "optical_behavior": "Natural 50mm perspective on medium; shallow foreground separation on close insert",
+          "primary_camera_move": "Locked-off static framing per cut"
+        },
+        "screen_direction_topology": {
+          "screen_direction": "Transfer moves screen-left to screen-right",
+          "spatial_landmarks": [
+            "Green clinic wainscot tile behind them",
+            "Fluorescent doorway glow on right"
+          ]
+        },
+        "ownership_state_anchors": {
+          "character_count_lock": "EXACTLY TWO people; EXACTLY ONE folded blue ticket",
+          "ownership_bindings": [
+            "Striped canvas watchband belongs exclusively to nurse's right wrist",
+            "Dark wool coat pocket belongs exclusively to courier"
+          ],
+          "state_variants": [
+            "Ticket edges remain rain-dampened after transfer"
+          ]
+        },
+        "lighting_color_realism": {
+          "key_light_motivation": "Overhead cool clinic fluorescent tube casting gentle downward shadow",
+          "surface_texture_budget": "Close-up insert shows natural knuckle creases and fabric weave; zero waxy smoothing"
+        },
+        "six_layer_soundscape": {
+          "dialogue_policy": "none",
+          "foreground_sfx": [
+            "Damp paper rustle against wool fabric",
+            "Faint vinyl shoe squeak"
+          ],
+          "room_tone_ambience": "Quiet fluorescent ballast hum",
+          "music_cue": "Silence"
+        },
+        "negative_performance_locks": {
+          "anti_cloning_and_reset": [
+            "Do not duplicate the blue ticket",
+            "Do not move the striped watchband onto the courier's wrist",
+            "Do not dry or straighten the folded ticket"
+          ],
+          "clean_frame_deliverable": "No subtitles, no watermarks"
+        }
+      },
+      "compiled_prompts": {
+        "seedance-2-5": "Two-shot 6-second sequence, 16:9, locked camera. 0-3s, medium side shot in a green-tiled clinic corridor: a nurse wearing a striped canvas watchband on her right wrist holds one folded rain-damp blue paper ticket toward a courier in a dark wool coat standing screen-right. 3-6s, tight insert on their hands from the same side: the nurse's striped-watchband right hand slips the single damp blue ticket into the courier's dark wool coat pocket, leaving her hand empty. Exactly one ticket; never duplicate it or move the watchband to the other wrist. Cool overhead fluorescent lighting, natural hand skin texture. Audio: soft paper-on-wool rustle, subtle fluorescent hum, no dialogue, no music. No captions.",
+        "kling-3-0": "Positive: 16:9 realistic clinic corridor scene. A nurse with a striped watchband on her right wrist hands one folded damp blue paper ticket from left to right and tucks it cleanly into the dark wool coat pocket of a courier, leaving her right hand empty. Cool overhead fluorescent light, crisp cloth and hand detail. Negative: duplicate tickets, watchband switching wrists, extra fingers, smooth plastic skin, text overlays, dialogue.",
+        "veo-3": "Six-second realistic 16:9 drama sequence, 24fps, cool fluorescent clinic corridor. 0-3s: Medium two-shot, a nurse with a striped watchband on her right wrist holds one damp folded blue ticket toward a courier in a dark wool coat on frame-right. 3-6s: Tight hand insert from the same axis; the striped-watchband hand tucks the single damp ticket into the wool pocket and withdraws empty. Sound: quiet damp paper rubbing wool, subtle overhead fluorescent hum, no speech, no music.",
+        "runway-gen-4": "Keyframe brief: Clinic corridor, nurse on left with striped watchband holding damp blue ticket, courier in dark wool coat on right. Motion prompt: Static camera. The nurse's right hand moves smoothly left-to-right, slips the single blue ticket into the courier's coat pocket, and pulls back empty.",
+        "magi-2": "6-second 16:9 two-beat clinic handoff under cool overhead fluorescent light. 0-3s: Medium side frame showing nurse (striped watchband on right wrist) holding one damp folded blue ticket facing courier in dark wool coat on right. 3-6s: Tight hand insert from identical side; nurse's right hand inserts the single ticket into the courier's pocket and withdraws empty. Do not duplicate the ticket or swap the watchband. Audio: damp paper rustle against wool, faint fluorescent hum, no dialogue."
+      },
+      "feasibility_warning": "Mid-complexity continuity shot (~72-112 gens/min). If generating on 5s models, split the medium shot and tight hand insert into two 4s passes."
+    },
+    {
+      "sample_id": "sample-03-reverse-topology",
+      "title": "180-Degree Over-the-Shoulder Reverse Topology",
+      "cinema_technique": "Consistent Floor-Plan Landmarks Across OTS Cut",
+      "duration_sec": 8,
+      "aspect_ratio": "16:9",
+      "complexity_tier": "mid_complexity_short",
+      "scene_premise": "Two engineers debate across a drafting table; when cutting to the reverse angle, the rain-streaked skylight stays behind Engineer A while the brick tool wall stays behind Engineer B.",
+      "cinema_ir": {
+        "shot_sequence_timing": {
+          "duration_sec": 8,
+          "beats": [
+            "0-4s: OTS past Engineer B's dark shoulder onto Engineer A seated before a tall rain-streaked skylight",
+            "4-8s: reverse OTS past Engineer A's olive shoulder onto Engineer B seated before a red-brick tool pegboard"
+          ]
+        },
+        "camera_optical_psychology": {
+          "shot_size": "Medium Close-Up OTS pair",
+          "angle": "Eye-level",
+          "optical_behavior": "Matching portrait depth across both angles; soft foreground shoulder framing occupying <20% of frame edge",
+          "primary_camera_move": "Locked-off static pair"
+        },
+        "screen_direction_topology": {
+          "screen_direction": "Engineer A looks frame-left to frame-right; Engineer B looks frame-right to frame-left",
+          "axis_side": "Camera remains strictly on the south side of the drafting table",
+          "spatial_landmarks": [
+            "Tall rain-streaked skylight strictly behind Engineer A",
+            "Red-brick pegboard strictly behind Engineer B",
+            "Brass desk lamp centered between them"
+          ]
+        },
+        "ownership_state_anchors": {
+          "character_count_lock": "EXACTLY TWO engineers",
+          "ownership_bindings": [
+            "Engineer A wears olive overshirt",
+            "Engineer B wears charcoal knit sweater"
+          ]
+        },
+        "lighting_color_realism": {
+          "key_light_motivation": "Cool overcast skylight back-edge on A; warm brass desk lamp key on both faces",
+          "color_palette_anchor": "Warm tungsten skin tones balanced against cool rainy window glass"
+        },
+        "six_layer_soundscape": {
+          "dialogue_policy": "none",
+          "foreground_sfx": [
+            "Light pencil tap on tracing paper"
+          ],
+          "room_tone_ambience": "Steady rain patter on glass skylight",
+          "music_cue": "Silence"
+        },
+        "negative_performance_locks": {
+          "character_restraints": [
+            "Neither engineer looks into the camera",
+            "No mouth movement or speech"
+          ],
+          "anti_cloning_and_reset": [
+            "Skylight must NOT appear behind Engineer B in the reverse shot"
+          ],
+          "clean_frame_deliverable": "No captions, no subtitles"
+        }
+      },
+      "compiled_prompts": {
+        "seedance-2-5": "Two-shot over-the-shoulder reverse pair, 8 seconds, 16:9, camera strictly on one side of a wooden drafting table with a brass desk lamp centered. 0-4s: Past Engineer B's charcoal-sweater shoulder on frame-left, Engineer A in an olive overshirt looks left-to-right across the table, backed by a tall rain-streaked skylight, tapping a pencil once on tracing paper. 4-8s: Reverse OTS past Engineer A's olive shoulder on frame-right onto Engineer B looking right-to-left, backed strictly by a red-brick tool pegboard with zero skylight visible behind him. Warm desk-lamp key light, cool rain edge light. Neither speaks or looks at camera. Audio: single pencil tap, steady rain on glass, no dialogue, no music. No overlays.",
+        "kling-3-0": "Positive: 16:9 workshop drafting table scene, matching eye-level OTS angles. First angle frames Engineer A in olive overshirt against a tall rainy skylight looking toward frame-right. Reverse angle frames Engineer B in charcoal sweater against a red-brick tool pegboard looking toward frame-left, brass desk lamp between them. Warm practical lamp light. Negative: skylight appearing in both angles, flipped eyelines, speaking mouths, text overlays.",
+        "veo-3": "Eight-second 16:9 workshop reverse-shot sequence, 24fps. 0-4s: Locked OTS past a charcoal shoulder on frame-left onto Engineer A in an olive overshirt looking right, backed by a rain-streaked glass skylight, lightly tapping a pencil on paper. 4-8s: Reverse OTS past the olive shoulder on frame-right onto Engineer B looking left, backed strictly by a red-brick pegboard wall, brass desk lamp glowing between them. Neither speaks. Sound: one pencil tap on tracing paper, soft rain on glass, no dialogue, no music.",
+        "runway-gen-4": "Keyframe brief: Generate two separate OTS plates first (A before skylight, B before brick wall). Motion prompt (Shot A): Static camera. Engineer A lowers eyes briefly to the blueprints, taps a pencil once, and raises gaze steadily to frame-right as rain streaks down the window behind him.",
+        "magi-2": "8-second 16:9 two-shot OTS reverse pair anchored on one side of a workshop drafting table. 0-4s: Past charcoal shoulder on left, Engineer A (olive overshirt) looks right against a tall rain-streaked skylight and taps a pencil once. 4-8s: Reverse OTS past olive shoulder on right onto Engineer B (charcoal sweater) looking left against a red-brick tool wall—no skylight behind B. Warm brass lamp center-table. Audio: subtle pencil tap, steady rain on glass, zero dialogue."
+      },
+      "feasibility_warning": "Mid-complexity topology check (~72-112 gens/min). Most models bleed the bright window into the reverse shot unless you supply separate front and reverse location plates."
+    },
+    {
+      "sample_id": "sample-04-negative-performance-lock",
+      "title": "Negative Performance Lock (Silent Confrontation)",
+      "cinema_technique": "Line-by-Line Behavioral Prohibition & Restraint",
+      "duration_sec": 8,
+      "aspect_ratio": "16:9",
+      "complexity_tier": "lean_narrative",
+      "scene_premise": "An interrogated watchmaker sits motionless under a single overhead bulb while an unframed visitor slides a brass pocket watch across the dark table.",
+      "cinema_ir": {
+        "shot_sequence_timing": {
+          "duration_sec": 8,
+          "beats": [
+            "0-3s: watchmaker sits perfectly still looking straight ahead",
+            "3-5s: an off-screen hand slides a brass pocket watch into foreground center",
+            "5-8s: watchmaker's eyes flick down to the watch for half a second then return level; hands never lift"
+          ]
+        },
+        "camera_optical_psychology": {
+          "shot_size": "Medium Close-Up",
+          "angle": "Slightly low static",
+          "optical_behavior": "Moderate portrait isolation; background dissolves into unlit matte darkness",
+          "primary_camera_move": "Absolute static lock (zero drift)"
+        },
+        "screen_direction_topology": {
+          "screen_direction": "Watch slides from lower frame edge toward center table",
+          "spatial_landmarks": [
+            "Single matte dark table surface",
+            "No visible walls, no corridor, no background doors"
+          ]
+        },
+        "ownership_state_anchors": {
+          "character_count_lock": "EXACTLY ONE seated man visible; only the visitor's gloved fingertips enter bottom frame edge",
+          "ownership_bindings": [
+            "Brass pocket watch with cracked glass crystal"
+          ]
+        },
+        "lighting_color_realism": {
+          "key_light_motivation": "Single hard overhead tungsten cone illuminating brow, cheekbones, and brass watch rim",
+          "color_palette_anchor": "Deep charcoal shadows with warm amber tungsten skin and brass glint"
+        },
+        "six_layer_soundscape": {
+          "dialogue_policy": "none",
+          "foreground_sfx": [
+            "Short metallic slide of brass across wood"
+          ],
+          "room_tone_ambience": "Dense quiet room air",
+          "music_cue": "Complete silence"
+        },
+        "negative_performance_locks": {
+          "character_restraints": [
+            "He does not speak",
+            "He does not touch or reach for the watch",
+            "He does not nod, smile, or sigh dramatically",
+            "No visible background walls or clutter"
+          ],
+          "clean_frame_deliverable": "No captions, no subtitles, no film grain overlays"
+        }
+      },
+      "compiled_prompts": {
+        "seedance-2-5": "Locked static medium close-up, 8 seconds, 16:9. An older watchmaker sits motionless at a dark wooden table under one overhead tungsten cone; the background is pure shadow with no visible walls or doors. 0-3s: He holds a calm, level gaze forward. 3-5s: Gloved fingertips enter briefly from the bottom frame edge and slide one cracked brass pocket watch to table center, then withdraw. 5-8s: Only his eyes glance down briefly at the watch and rise back level. He does not speak. He does not touch the watch. He does not lean forward or exaggerate emotion. Audio: brief brass scrape on wood, quiet room air, no dialogue, no music. No captions.",
+        "kling-3-0": "Positive: Static 16:9 medium close-up of an older watchmaker seated at a dark table under a single overhead tungsten lamp against an unlit black void. Gloved fingertips slide one brass pocket watch into foreground center and withdraw; his eyes flick down briefly to the watch then return level while his posture stays completely still. Negative: speaking, moving lips, reaching for watch, camera movement, visible walls or background rooms, smiling, text overlays.",
+        "veo-3": "Static 16:9 medium close-up, 8 seconds, 24fps. Single overhead tungsten pool lights an older watchmaker at a dark table against pure shadow—no visible walls or rooms. 0-3s: Motionless level gaze. 3-5s: Gloved fingertips from the lower edge slide one brass pocket watch across wood and exit. 5-8s: Subtle eye-flick down to the watch and back up; mouth stays closed, hands stay down. Sound: crisp metal-on-wood slide at 3 seconds, dense quiet room tone, total musical and vocal silence.",
+        "runway-gen-4": "Keyframe brief: Older watchmaker lit from above at dark table against pitch-black background. Motion prompt: Completely locked camera. Gloved fingertips enter from bottom frame to push a brass pocket watch onto the table and pull away. The watchmaker keeps his face and shoulders motionless, shifting only his eyes down and back up.",
+        "magi-2": "8-second completely static 16:9 medium close-up under one overhead tungsten cone. Background is unlit shadow with no visible walls. 0-3s: Watchmaker sits still looking level. 3-5s: Gloved fingertips enter from lower edge, slide one cracked brass pocket watch to table center, and withdraw. 5-8s: Eyes glance down briefly at the watch then back up. He does not speak, smile, or touch the watch. Audio: short brass-on-wood slide, quiet room air, zero music, zero dialogue."
+      },
+      "feasibility_warning": "Lean narrative profile (~13-45 gens/min). Explicitly writing 'he does not speak / does not touch the watch' stops generative models from inventing melodramatic gestures."
+    },
+    {
+      "sample_id": "sample-05-state-variant-mud",
+      "title": "State-Variant Persistence (Wet Coat & Mud Splash)",
+      "cinema_technique": "Consequence Continuity Without Clean-State Reset",
+      "duration_sec": 10,
+      "aspect_ratio": "16:9",
+      "complexity_tier": "high_craft_action_vfx",
+      "scene_premise": "A bicycle courier brakes hard through a curbside puddle, soaking her yellow rain sleeve; when cutting to her stepping under a neon awning, the exact mud splash remains on her right cuff.",
+      "cinema_ir": {
+        "shot_sequence_timing": {
+          "duration_sec": 10,
+          "beats": [
+            "0-5s: low curbside tracking shot as courier brakes through puddle, spraying dark mud across her right yellow sleeve",
+            "5-10s: medium shot under dry shop awning, she shakes water from her right hand while the dark mud splatter remains visibly plastered on her right sleeve"
+          ]
+        },
+        "camera_optical_psychology": {
+          "shot_size": "Low Tracking Wide cutting to Medium",
+          "angle": "Low-angle to eye-level",
+          "optical_behavior": "Wide kinetic perspective on Beat 1 exaggerating splash energy; neutral 50mm on Beat 2 for clear garment inspection",
+          "primary_camera_move": "Short lateral track on Beat 1; locked frame on Beat 2"
+        },
+        "screen_direction_topology": {
+          "screen_direction": "Left-to-right braking motion continuing onto right-side awning",
+          "spatial_landmarks": [
+            "Curb storm grate",
+            "Warm glowing bakery awning on right"
+          ]
+        },
+        "ownership_state_anchors": {
+          "character_count_lock": "EXACTLY ONE courier, ONE commuter bicycle",
+          "state_variants": [
+            "Dark brown mud splatter locked strictly to right yellow jacket sleeve and right boot",
+            "Left sleeve stays comparatively clean"
+          ]
+        },
+        "lighting_color_realism": {
+          "key_light_motivation": "Overcast grey street ambient contrasting with warm tungsten bakery sign on Beat 2",
+          "color_palette_anchor": "High-visibility mustard rain jacket anchoring desaturated rainy street"
+        },
+        "six_layer_soundscape": {
+          "dialogue_policy": "none",
+          "foreground_sfx": [
+            "Wet tire skid and puddle splash",
+            "Cloth shake under awning"
+          ],
+          "room_tone_ambience": "Consistent light city rain",
+          "music_cue": "Silence"
+        },
+        "negative_performance_locks": {
+          "anti_cloning_and_reset": [
+            "Do NOT clean or dry the mud off the right yellow sleeve after the cut",
+            "Do not mirror the mud onto the left sleeve"
+          ],
+          "clean_frame_deliverable": "No slow-motion water glamour, no captions"
+        }
+      },
+      "compiled_prompts": {
+        "seedance-2-5": "Two-shot 10-second continuity sequence, 16:9. 0-5s, low curbside tracking shot moving left-to-right: a courier in a mustard rain jacket brakes her commuter bicycle hard through a deep curb puddle, spraying dark mud visibly across her right sleeve and right boot. 5-10s, locked medium shot under a warm bakery awning on frame-right: she steps off the bike and shakes rain from her right hand; the exact dark mud splatter remains wet and heavy on her right mustard sleeve while her left sleeve stays cleaner. Do not reset or clean the jacket between shots. Overcast street grey shifting to warm awning glow. Audio: wet tire brake splash, cloth shake, steady light rain, no dialogue, no music. No overlays.",
+        "kling-3-0": "Positive: 16:9 rainy street sequence. First, a courier in a mustard jacket brakes a bicycle through a muddy puddle moving left to right, splattering dark mud onto her right sleeve. Next, under a warm shop awning, she shakes her right hand while the exact wet dark mud marks remain on her right mustard sleeve. Negative: spotless clean jacket after cut, mud disappearing, extra bicycles, slow-motion splash glamour, text overlays.",
+        "veo-3": "Ten-second 16:9 realistic rain sequence, 24fps. 0-5s: Low wide lateral track left-to-right as a courier in a mustard jacket brakes her bicycle hard through a curb puddle, splashing dark mud onto her right sleeve and boot. 5-10s: Locked medium shot under a warm glowing bakery awning; she dismounts and shakes her right hand, dark wet mud unmistakably still coating her right sleeve. Sound: wet rubber skid and water splash, quick fabric shake, steady urban rain, no dialogue, no music.",
+        "runway-gen-4": "Keyframe brief: Create clean-before and mud-splattered-right-sleeve plates first. Motion prompt (Beat 2): Locked medium frame under warm bakery awning. The courier steps off her wet bicycle and shakes water off her right hand while dark mud splatters stay fixed along her right yellow sleeve.",
+        "magi-2": "10-second 16:9 two-beat continuity test. 0-5s: Low tracking shot left-to-right as courier in mustard jacket brakes bicycle through curb puddle, splashing dark mud across her right sleeve and right boot. 5-10s: Locked medium under warm bakery awning; she steps off and shakes her right hand with the wet dark mud splash fully intact on her right sleeve. Never wash or reset the mud state. Audio: tire skid splash, sleeve shake, soft city rain, no dialogue."
+      },
+      "feasibility_warning": "High-craft continuity risk (279-545 gens/min if prompted blind). Upload a dedicated mud-stained sleeve reference plate for Beat 2 to cut reroll burn by >60%."
+    },
+    {
+      "sample_id": "sample-06-dialogue-single-mouth",
+      "title": "Two-Person Dialogue (Single-Mouth Acoustic Lock)",
+      "cinema_technique": "Single-Speaker Plosive Isolation & Silent Listener Reaction",
+      "duration_sec": 8,
+      "aspect_ratio": "16:9",
+      "complexity_tier": "high_craft_action_vfx",
+      "scene_premise": "Inside a parked hatchback at dusk, the passenger delivers one calm six-word warning while the driver grips the wheel in tight-lipped silence.",
+      "cinema_ir": {
+        "shot_sequence_timing": {
+          "duration_sec": 8,
+          "beats": [
+            "0-4s: passenger looks toward driver and speaks clearly: 'Leave the keys on the dash.'",
+            "4-8s: passenger stops talking completely; driver swallows once, jaw clenched, staring forward through the windshield"
+          ]
+        },
+        "camera_optical_psychology": {
+          "shot_size": "Medium Two-Shot through front windshield",
+          "angle": "Slightly oblique front-three-quarter",
+          "optical_behavior": "Natural interior depth holding both faces legible without wide-angle distortion",
+          "primary_camera_move": "Locked static dash-mounted frame"
+        },
+        "screen_direction_topology": {
+          "screen_direction": "Driver sits frame-left; passenger sits frame-right facing left",
+          "spatial_landmarks": [
+            "Steering wheel on left",
+            "Dashboard parking receipt center",
+            "Dusk parking garage pillars behind rear window"
+          ]
+        },
+        "ownership_state_anchors": {
+          "character_count_lock": "EXACTLY TWO occupants inside the parked hatchback",
+          "ownership_bindings": [
+            "Driver keeps both hands firmly on steering wheel"
+          ]
+        },
+        "lighting_color_realism": {
+          "key_light_motivation": "Faint cool dusk through windshield plus dim green instrument cluster spill",
+          "surface_texture_budget": "Natural skin creases and subdued dash reflection; zero glossy airbrush"
+        },
+        "six_layer_soundscape": {
+          "dialogue_policy": "single_mouth_lock",
+          "foreground_sfx": [
+            "Single calm spoken line by passenger only",
+            "Subtle leather steering-wheel grip creak at 6s"
+          ],
+          "room_tone_ambience": "Enclosed parked car cabin hush",
+          "music_cue": "Silence"
+        },
+        "negative_performance_locks": {
+          "character_restraints": [
+            "ONE MOUTH SPEAKS AT A TIME: driver's mouth remains completely closed for all 8 seconds",
+            "Passenger stops moving lips immediately after 'dash'"
+          ],
+          "clean_frame_deliverable": "No burned-in subtitles, no captions"
+        }
+      },
+      "compiled_prompts": {
+        "seedance-2-5": "Locked 16:9 two-shot from the front windshield looking into a parked hatchback at dusk, 8 seconds. Driver sits frame-left with both hands on the steering wheel; passenger sits frame-right facing left. 0-4s: Only the passenger speaks calmly, 'Leave the keys on the dash.' ONE MOUTH SPEAKS AT A TIME: the driver's lips stay shut. 4-8s: Passenger finishes and stays silent; the driver clenches his jaw slightly and stares straight ahead without answering. Cool twilight glass spill and faint green dash glow. Audio: crisp passenger voice, faint leather wheel creak, quiet cabin hush, no music. No subtitles or overlays.",
+        "kling-3-0": "Positive: Static 16:9 dusk car-interior two-shot through windshield. Frame-right passenger calmly says 'Leave the keys on the dash' during seconds 0-4 while frame-left driver keeps both hands on the steering wheel with mouth completely closed, then clenches his jaw in silence during seconds 4-8. Subtle dusk window light and dim green dashboard glow. Negative: driver moving lips, chorus talking, burned-in subtitles, extra passengers, camera shake.",
+        "veo-3": "Static 16:9 cinema two-shot through the windshield of a parked hatchback at dusk, 8 seconds, 24fps. Driver on frame-left grips the wheel; passenger on frame-right faces left. 0-4s: Passenger says calmly, 'Leave the keys on the dash.' Driver keeps mouth firmly closed. 4-8s: Total vocal silence; driver swallows once, staring straight ahead. Sound: intimate dry cabin dialogue from passenger only, faint leather steering grip creak at 6 seconds, quiet enclosed cabin air, no music.",
+        "runway-gen-4": "Keyframe brief: Parked car interior at dusk, driver on left gripping wheel, passenger on right facing left. Motion prompt: Locked camera. Passenger turns slightly toward the driver with subtle deliberate jaw motion for 3 seconds then holds still, while the driver stays motionless staring forward with a tense jaw. Note: sync voice externally.",
+        "magi-2": "8-second static 16:9 car-interior two-shot at dusk through front windshield. Driver sits frame-left gripping wheel; passenger sits frame-right facing left. 0-4s: Only passenger speaks quietly: 'Leave the keys on the dash.' Driver's mouth stays completely closed. 4-8s: Silence; driver's jaw tightens as he stares straight ahead. Audio: intimate cabin voice (passenger only), subtle leather creak, quiet car cabin tone, no music, no subtitles."
+      },
+      "feasibility_warning": "High-craft lip-sync danger zone. Veo 3 handles native single-speaker audio strongest; on Seedance 2.5 or Runway, plan external vocal sync or shoot over-the-shoulder to hide close-up plosives."
+    },
+    {
+      "sample_id": "sample-07-skin-hand-portrait",
+      "title": "7-Zone Optical Skin & Hand-to-Chin Portrait",
+      "cinema_technique": "Natural Optical Texture Budget & 5-Finger Stability",
+      "duration_sec": 6,
+      "aspect_ratio": "16:9",
+      "complexity_tier": "mid_complexity_short",
+      "scene_premise": "An architect pauses by a north-facing studio window, lifting her left hand to adjust her glasses frame in soft natural daylight.",
+      "cinema_ir": {
+        "shot_sequence_timing": {
+          "duration_sec": 6,
+          "beats": [
+            "0-2s: soft three-quarter portrait, eyes resting on off-screen blueprint",
+            "2-5s: left hand rises naturally to nudge thin tortoiseshell glasses frame",
+            "5-6s: hand lowers cleanly below frame"
+          ]
+        },
+        "camera_optical_psychology": {
+          "shot_size": "Close-Up",
+          "angle": "Eye-level",
+          "optical_behavior": "Soft portrait depth keeping eye-lash plane crisp while ear and background drafting board gently fall off",
+          "primary_camera_move": "Locked-off static portrait"
+        },
+        "screen_direction_topology": {
+          "screen_direction": "Subject faces 30 degrees frame-right toward north window",
+          "spatial_landmarks": [
+            "Window mullions soft on far right",
+            "Matte plaster studio wall behind left"
+          ]
+        },
+        "ownership_state_anchors": {
+          "character_count_lock": "EXACTLY ONE person",
+          "ownership_bindings": [
+            "Thin tortoiseshell eyeglasses stay firmly seated on nose bridge"
+          ]
+        },
+        "lighting_color_realism": {
+          "key_light_motivation": "Large diffused north-window daylight from frame-right creating smooth cheek-to-jaw falloff",
+          "surface_texture_budget": "Coherent natural skin sheen across forehead, nose bridge, cheek, ear, neck, and left hand; fine natural skin variation without waxiness or synthetic over-sharpening"
+        },
+        "six_layer_soundscape": {
+          "dialogue_policy": "none",
+          "foreground_sfx": [
+            "Faint plastic tap on glasses temple"
+          ],
+          "room_tone_ambience": "Quiet daytime studio air",
+          "music_cue": "Silence"
+        },
+        "negative_performance_locks": {
+          "character_restraints": [
+            "Does not smile at camera",
+            "Does not speak"
+          ],
+          "style_exclusions": [
+            "No beauty-filter airbrushing",
+            "No plastic neck or wax hands",
+            "No extra fingers"
+          ],
+          "clean_frame_deliverable": "No text, no watermarks"
+        }
+      },
+      "compiled_prompts": {
+        "seedance-2-5": "Locked static 16:9 close-up portrait, 6 seconds. A woman architect in her late thirties sits near a north-facing window on frame-right, looking off-screen right. 0-2s: Calm focused gaze. 2-5s: Her left hand rises naturally to nudge her thin tortoiseshell glasses slightly up her nose bridge with anatomically clean five-finger motion. 5-6s: Her hand lowers smoothly out of frame. Diffused natural window light creates soft cheek-to-neck falloff; coherent realistic skin texture across forehead, cheeks, ear, neck, and fingers without airbrushing or waxy shine. She does not speak or look into the lens. Audio: faint tap on glasses frame, quiet studio room tone, no music.",
+        "kling-3-0": "Positive: Static 16:9 close-up natural daylight portrait of a woman architect looking slightly frame-right. Her left hand lifts calmly to adjust her thin tortoiseshell glasses then lowers out of frame. Soft north-window side light with consistent realistic skin texture across face, neck, and hand. Negative: airbrushed skin, waxy plastic neck, fused or extra fingers, over-sharpened pores, smiling at lens, text overlays.",
+        "veo-3": "Static 16:9 close-up portrait, 6 seconds, 24fps, soft diffused north-window daylight from frame-right. An architect in her late thirties pauses mid-thought; at 2 seconds her left hand gently nudges her tortoiseshell glasses frame and lowers smoothly at 5 seconds. Coherent optical skin texture across face, ear, neck, and fingers with gentle shadow falloff. Sound: tiny tap on eyeglasses arm, quiet daytime studio air, no speech, no music.",
+        "runway-gen-4": "Keyframe brief: Natural north-light portrait of woman architect wearing tortoiseshell glasses, matte plaster wall behind. Motion prompt: Static portrait lens. She holds a focused off-camera gaze, raises her left hand smoothly to adjust her glasses bridge, and lowers her hand cleanly below frame.",
+        "magi-2": "6-second static 16:9 close-up portrait lit by diffused north window daylight from frame-right. 0-2s: Architect focuses off-camera right. 2-5s: Left hand lifts smoothly to nudge her tortoiseshell glasses with clean five-finger anatomy. 5-6s: Hand lowers out of frame. Uniform realistic skin texture across all facial zones, neck, and hand—no waxy smoothing or artificial sharpening. Audio: subtle frame tap, quiet studio room tone, zero speech."
+      },
+      "feasibility_warning": "Mid-complexity anatomy test. Inspect the ear/neck transition and finger count at frame-pause before approving; discard any take with waxy hand-to-face mismatch."
+    },
+    {
+      "sample_id": "sample-08-continuous-dolly-track",
+      "title": "12-Second Continuous Dolly & Grounded Footfalls",
+      "cinema_technique": "Single-Move Lateral Tracking With Foreground Parallax",
+      "duration_sec": 12,
+      "aspect_ratio": "21:9",
+      "complexity_tier": "high_craft_action_vfx",
+      "scene_premise": "A maintenance technician strides steadily through a concrete subway service corridor while structural steel columns wipe smoothly across the foreground.",
+      "cinema_ir": {
+        "shot_sequence_timing": {
+          "duration_sec": 12,
+          "beats": [
+            "0-4s: lateral track matches technician's steady pace past first two steel pillars",
+            "4-8s: he shifts a heavy aluminum toolbox from left hand to right hand mid-stride without breaking cadence",
+            "8-12s: camera holds steady lateral speed as he enters a warm stairwell doorway on frame-right"
+          ]
+        },
+        "camera_optical_psychology": {
+          "shot_size": "Full-to-Medium-Long Lateral Track",
+          "angle": "Eye-level",
+          "optical_behavior": "Standard 35mm-feel depth; foreground steel pillars pass swiftly out of focus while background tiles track smoothly",
+          "primary_camera_move": "Smooth constant-speed lateral dolly moving left-to-right matching actor speed"
+        },
+        "screen_direction_topology": {
+          "screen_direction": "Strict left-to-right linear walk",
+          "spatial_landmarks": [
+            "Evenly spaced painted steel I-beam columns",
+            "Yellow safety floor stripe",
+            "Warm lit exit doorway at corridor end"
+          ]
+        },
+        "ownership_state_anchors": {
+          "character_count_lock": "EXACTLY ONE technician",
+          "ownership_bindings": [
+            "Heavy brushed aluminum toolbox shifts from left hand to right hand at second 5"
+          ]
+        },
+        "lighting_color_realism": {
+          "key_light_motivation": "Rhythmic overhead cool corridor fixtures transitioning to warm stairwell light at second 9",
+          "color_palette_anchor": "Concrete industrial grey, yellow floor stripe, warm doorway beacon"
+        },
+        "six_layer_soundscape": {
+          "dialogue_policy": "none",
+          "foreground_sfx": [
+            "Rhythmic heavy work-boot footfalls on concrete",
+            "Brief metallic handle clink during hand-switch at 5s"
+          ],
+          "room_tone_ambience": "Subtle underground ventilation drone",
+          "music_cue": "Silence"
+        },
+        "negative_performance_locks": {
+          "anti_cloning_and_reset": [
+            "No foot sliding or moonwalking",
+            "No hard cut or framing reset",
+            "No second toolbox appearing"
+          ],
+          "clean_frame_deliverable": "No motion blur smearing on pillars, no captions"
+        }
+      },
+      "compiled_prompts": {
+        "seedance-2-5": "One continuous 12-second 21:9 lateral tracking shot, matching pace left-to-right down a concrete subway service corridor. 0-4s: A technician in navy workwear walks steadily along a yellow floor stripe carrying one aluminum toolbox in his left hand as foreground steel columns wipe cleanly past the lens. 4-8s: Without stopping stride, he transfers the single toolbox cleanly to his right hand. 8-12s: Constant dolly speed carries him into a warm-lit stairwell doorway on frame-right. Firm grounded work-boot footfalls—no skating, no cuts, no duplicate toolbox. Cool overhead corridor pools shifting to warm exit glow. Audio: rhythmic boots on concrete, brief metal handle clink, low ventilation hum, no dialogue, no music.",
+        "kling-3-0": "Positive: Continuous 10-second 21:9 smooth lateral dolly tracking left-to-right down a concrete subway service hall. A technician in navy workwear strides steadily along a yellow floor stripe carrying one aluminum toolbox, switching it smoothly from left hand to right hand mid-walk as foreground steel columns glide across frame toward a warm doorway. Grounded footsteps. Negative: foot sliding, moonwalking, jump cuts, extra toolbox, camera whip, text overlays.",
+        "veo-3": "Continuous 8-second 21:9 lateral dolly shot, 24fps. Smooth constant-speed camera tracks left-to-right with a navy-clad technician striding along a yellow safety stripe in a concrete underground corridor. Foreground steel I-beams sweep past in clean parallax as he shifts one aluminum toolbox from left hand to right hand mid-stride under rhythmic cool corridor lights. Sound: solid work-boot steps on concrete, subtle metal handle clink, deep tunnel air hum, no dialogue, no music.",
+        "runway-gen-4": "Keyframe brief: Concrete subway service corridor with steel I-beam columns and yellow floor stripe, technician in navy holding aluminum toolbox. Motion prompt: Smooth constant-speed lateral dolly moving left-to-right at walking pace. The technician strides solidly down the stripe, passing behind steel columns toward a warm doorway on frame-right.",
+        "magi-2": "12-second single-take 21:9 lateral tracking shot down a concrete subway corridor. 0-4s: Technician in navy workwear walks steadily left-to-right along yellow floor stripe holding one aluminum toolbox in his left hand as steel pillars pass across foreground. 4-8s: Mid-stride he transfers the single toolbox cleanly into his right hand. 8-12s: Camera glides alongside him into a warm stairwell doorway on frame-right. Grounded footsteps, zero skating, zero cuts. Audio: steady boot steps on concrete, light metal clink, underground vent hum, no music."
+      },
+      "feasibility_warning": "High-craft physics test (279-545 gens/min). On Veo 3 (8s) or Kling (10s), trim to 8-10s or plan a pillar wipe as a hidden splice point."
+    },
+    {
+      "sample_id": "sample-09-power-dolly-in",
+      "title": "Slow Power-Shift Push-In (Oppression Framing)",
+      "cinema_technique": "Steady Dolly-In With Foreground Aggressor Edge",
+      "duration_sec": 8,
+      "aspect_ratio": "16:9",
+      "complexity_tier": "lean_narrative",
+      "scene_premise": "Across a quiet boardroom, a junior analyst sits pinned toward frame-left while the camera creeps steadily closer past a senior partner's dark jacket shoulder.",
+      "cinema_ir": {
+        "shot_sequence_timing": {
+          "duration_sec": 8,
+          "beats": [
+            "0-6s: slow, steady physical dolly-in tightening on the junior analyst's tense face",
+            "6-8s: camera settles to a dead stop just as she lowers her eyes to the contract"
+          ]
+        },
+        "camera_optical_psychology": {
+          "shot_size": "Medium tightening to Medium Close-Up",
+          "angle": "Slightly high looking down onto analyst",
+          "optical_behavior": "True physical forward dolly (background perspective gently expands past foreground shoulder, NOT flat optical zoom)",
+          "primary_camera_move": "Ultra-smooth slow dolly-in stopping cleanly at 6s"
+        },
+        "screen_direction_topology": {
+          "screen_direction": "Analyst pinned on frame-left third with negative space on right; aggressor shoulder anchors extreme right edge",
+          "spatial_landmarks": [
+            "Frosted glass conference wall behind analyst",
+            "Single stapled paper stack on table"
+          ]
+        },
+        "ownership_state_anchors": {
+          "character_count_lock": "Analyst fully framed left; only dark suit shoulder edge on far right"
+        },
+        "lighting_color_realism": {
+          "key_light_motivation": "Cold overcast office daylight across frosted glass, minimal fill on shadow cheek",
+          "color_palette_anchor": "Cool steel-grey office tones draining warmth"
+        },
+        "six_layer_soundscape": {
+          "dialogue_policy": "none",
+          "foreground_sfx": [
+            "Quiet HVAC airflow",
+            "Subtle chair weight shift at 6s"
+          ],
+          "room_tone_ambience": "Sterile high-rise conference room hush",
+          "music_cue": "Silence"
+        },
+        "negative_performance_locks": {
+          "character_restraints": [
+            "Camera stops completely before shot ends",
+            "Analyst does not cry dramatically or speak"
+          ],
+          "clean_frame_deliverable": "No handheld shake, no captions"
+        }
+      },
+      "compiled_prompts": {
+        "seedance-2-5": "Smooth physical dolly-in, 8 seconds, 16:9, zero handheld wobble. A junior analyst sits positioned toward the frame-left third at a glass conference table with cold negative space beside her; the dark suit shoulder of an executive anchors the extreme right frame edge. 0-6s: Camera physically glides forward slowly from medium to medium close-up, expanding foreground shoulder parallax slightly while her composure tightens. 6-8s: Camera comes to a crisp, complete stop as she lowers her gaze to the stapled contract. Cold overcast daylight through frosted glass. She does not speak. Audio: quiet high-rise HVAC hush, subtle chair creak at 6 seconds, no music. No overlays.",
+        "kling-3-0": "Positive: 16:9 smooth tripod dolly-in across a cold conference room. Junior analyst sits pinned on frame-left third backed by frosted glass while a dark suit shoulder occupies the extreme right edge. Camera pushes steadily closer for 6 seconds then halts cleanly as she looks down at a paper contract. Cold overcast office light. Negative: handheld shake, zooming instead of dolly, speaking, melodramatic crying, text overlays.",
+        "veo-3": "Eight-second 16:9 boardroom dolly-in, 24fps. Analyst sits pinned on frame-left third against frosted glass; dark suit shoulder edges frame-right. 0-6s: Smooth steady physical dolly forward tightens on her composed, tense face. 6-8s: Dolly comes to a complete halt as her eyes drop to the contract. Cold overcast office light. Sound: sterile conference room air, faint leather chair shift at 6 seconds, no dialogue, no music.",
+        "runway-gen-4": "Keyframe brief: Conference room, analyst on frame-left against frosted glass, dark suit shoulder on far right edge. Motion prompt: Ultra-smooth slow physical dolly forward tightening toward the analyst, coming to a clean stop near the end as she lowers her eyes toward the table.",
+        "magi-2": "8-second 16:9 controlled physical dolly-in in a cold frosted-glass conference room. Analyst sits pinned on frame-left third; dark executive suit shoulder anchors the extreme right border. 0-6s: Camera glides forward smoothly from medium to medium close-up with zero shake. 6-8s: Camera stops completely as she glances down at the stapled contract. Audio: quiet office HVAC air, faint chair creak at 6s, zero dialogue, zero music."
+      },
+      "feasibility_warning": "Lean narrative profile (~13-45 gens/min). Explicitly specify stopping the dolly at 6s so the final 2 seconds hold usable editorial breathing room."
+    },
+    {
+      "sample_id": "sample-10-sound-bridge-jcut",
+      "title": "Off-Screen Acoustic Cue & Attention Shift (J-Cut Ready)",
+      "cinema_technique": "Audio-Led Gaze Turn & Off-Screen Sound Source",
+      "duration_sec": 8,
+      "aspect_ratio": "16:9",
+      "complexity_tier": "lean_narrative",
+      "scene_premise": "In a sunlit workshop, a potter trims clay in calm focus until a sharp metallic gate latch clanks off-screen left, pulling her eyes away from the wheel.",
+      "cinema_ir": {
+        "shot_sequence_timing": {
+          "duration_sec": 8,
+          "beats": [
+            "0-4s: potter guides wet clay rim evenly on spinning wheel, eyes fixed downward",
+            "4-5s: crisp iron gate latch snaps off-screen left",
+            "5-8s: potter freezes hands slightly above clay and turns head cleanly toward off-screen left"
+          ]
+        },
+        "camera_optical_psychology": {
+          "shot_size": "Medium Shot",
+          "angle": "Eye-level three-quarter",
+          "optical_behavior": "Soft natural daylight depth separating clay wheel foreground from dusty wooden shelves",
+          "primary_camera_move": "Locked static frame"
+        },
+        "screen_direction_topology": {
+          "screen_direction": "Sound originates off-screen left; gaze turns screen-left",
+          "spatial_landmarks": [
+            "Spinning pottery wheel foreground",
+            "Dusty ceramic shelves background",
+            "Open doorway sunlight off-left"
+          ]
+        },
+        "ownership_state_anchors": {
+          "character_count_lock": "EXACTLY ONE potter",
+          "state_variants": [
+            "Wet grey clay slip coats both hands and forearms throughout all 8 seconds"
+          ]
+        },
+        "lighting_color_realism": {
+          "key_light_motivation": "Warm afternoon window sun streaming from frame-left across clay dust",
+          "color_palette_anchor": "Earthy terracotta, wet slate clay, warm dust shafts"
+        },
+        "six_layer_soundscape": {
+          "dialogue_policy": "none",
+          "foreground_sfx": [
+            "Soft wet clay friction on wheel (0-4s)",
+            "Sharp iron courtyard gate latch clank off-screen left (4.5s)"
+          ],
+          "room_tone_ambience": "Quiet afternoon courtyard birds distant",
+          "music_cue": "Silence",
+          "audio_transition": "Clean sound cue at 4.5s designed to bridge directly into next courtyard shot"
+        },
+        "negative_performance_locks": {
+          "character_restraints": [
+            "She does not stand up or walk out of frame",
+            "Clay stays wet on hands"
+          ],
+          "clean_frame_deliverable": "No captions, no music swell"
+        }
+      },
+      "compiled_prompts": {
+        "seedance-2-5": "Locked static 16:9 medium shot, 8 seconds, sunlit pottery workshop. 0-4s: A potter with wet grey clay coating her hands and forearms focuses downward, shaping a spinning clay vessel smoothly while warm afternoon sun enters from frame-left. 4-5s: A sharp metallic courtyard gate latch clanks off-screen left. 5-8s: Her clay-coated hands pause gently above the slowing wheel as she turns her head cleanly toward frame-left in alert silence. She does not speak or stand up; wet clay stays on her forearms. Audio: gentle wet clay wheel hum, crisp iron gate latch at 4.5s, quiet afternoon air, no music. No overlays.",
+        "kling-3-0": "Positive: Static 16:9 medium shot inside a warm sunlit pottery studio. A potter with wet grey clay on her hands focuses on a spinning wheel for 4 seconds, then pauses her hands and turns her head sharply toward frame-left reacting to an off-screen sound. Warm sunbeams from left illuminating dust motes. Negative: clean dry hands, camera pan, extra people, speaking, text overlays.",
+        "veo-3": "Static 16:9 medium shot, 8 seconds, 24fps, warm afternoon sun pouring from frame-left into a quiet pottery workshop. 0-4s: Potter with wet grey clay on both forearms concentrates downward on a spinning clay bowl. 4.5s: Sharp metallic iron gate latch snaps off-screen left. 5-8s: Her hands lift an inch off the wheel and her head turns cleanly left. Sound: soft wet clay friction, crisp distant iron gate clank at 4.5 seconds, quiet courtyard air, no dialogue, no music.",
+        "runway-gen-4": "Keyframe brief: Sunlit pottery studio, potter with clay-coated hands seated at spinning wheel, warm sunbeams from left. Motion prompt: Locked camera. Her hands shape the spinning clay steadily for the first half, then pause just above the rim as she turns her head deliberately toward frame-left.",
+        "magi-2": "8-second static 16:9 medium shot in a warm afternoon pottery studio. 0-4s: Potter with wet grey clay coating her hands and forearms shapes a spinning clay vessel, eyes down. 4.5s: Crisp iron gate latch clanks off-screen left. 5-8s: Hands hover slightly above the wheel and she turns cleanly toward frame-left without standing or speaking. Audio: wet clay friction, sharp iron latch at 4.5s, quiet afternoon studio tone, zero music."
+      },
+      "feasibility_warning": "Lean narrative profile. Veo 3 and MAGI 2 can render the 4.5s off-screen latch natively; on silent models, time the head-turn visually and lay the iron latch SFX in post."
+    },
+    {
+      "sample_id": "sample-11-doorframe-reveal",
+      "title": "Doorframe Freeze Entrance (Compositional Frame)",
+      "cinema_technique": "Architectural Frame-Within-Frame & Controlled Hold",
+      "duration_sec": 8,
+      "aspect_ratio": "21:9",
+      "complexity_tier": "lean_narrative",
+      "scene_premise": "A heavy wooden apartment door swings inward, holding a rain-soaked detective inside the lit hallway frame occupying 25% of the dark room composition.",
+      "cinema_ir": {
+        "shot_sequence_timing": {
+          "duration_sec": 8,
+          "beats": [
+            "0-2s: dark unlit hallway interior faces closed heavy door framed symmetrically",
+            "2-5s: door swings smoothly inward revealing warm hallway backlight and silhouette of rain-soaked detective",
+            "5-8s: detective pauses cleanly inside the doorframe for 3 full seconds before stepping in"
+          ]
+        },
+        "camera_optical_psychology": {
+          "shot_size": "Wide-to-Medium Interior Frame",
+          "angle": "Eye-level straight-on",
+          "optical_behavior": "Moderate lens preserving full rectangular doorframe edges (~25% frame boundary, never cropping the doorjamb)",
+          "primary_camera_move": "Locked static camera"
+        },
+        "screen_direction_topology": {
+          "screen_direction": "Door opens inward left-to-right; character faces directly into room",
+          "spatial_landmarks": [
+            "Dark interior coat rack frame-left",
+            "Full rectangular wood doorframe center",
+            "Warm yellow stairwell tile visible behind detective"
+          ]
+        },
+        "ownership_state_anchors": {
+          "character_count_lock": "EXACTLY ONE figure in doorway",
+          "ownership_bindings": [
+            "Closed dark umbrella held vertically in right hand"
+          ]
+        },
+        "lighting_color_realism": {
+          "key_light_motivation": "Strong warm hallway backlight carving wet coat silhouette against cool dark unlit room interior",
+          "color_palette_anchor": "Deep blue-black interior vs warm amber doorway rectangle"
+        },
+        "six_layer_soundscape": {
+          "dialogue_policy": "none",
+          "foreground_sfx": [
+            "Brass deadbolt click and slow wood door hinge creak",
+            "Water dripping off umbrella onto tile"
+          ],
+          "room_tone_ambience": "Quiet rain outside stairwell window",
+          "music_cue": "Silence"
+        },
+        "negative_performance_locks": {
+          "character_restraints": [
+            "Detective holds inside doorway; does not rush toward camera",
+            "Doorframe edges remain fully visible"
+          ],
+          "clean_frame_deliverable": "No lens flare blooms, no subtitles"
+        }
+      },
+      "compiled_prompts": {
+        "seedance-2-5": "Locked static 21:9 interior shot, 8 seconds. Camera faces a closed wooden apartment door inside a dark unlit blue-shadowed entryway, keeping the full rectangular doorframe completely inside the frame. 0-2s: Stillness on the closed door. 2-5s: The door swings inward smoothly, spilling warm amber hallway light across the dark floor and revealing one rain-soaked detective holding a closed black umbrella in his right hand. 5-8s: He pauses motionless inside the doorframe rectangle for three steady seconds without rushing forward or speaking. Audio: brass lock click, heavy wooden hinge creak, quiet rain drips, no music. No overlays.",
+        "kling-3-0": "Positive: Static 21:9 dark apartment entryway facing a full wooden doorframe. The door opens inward revealing warm amber hallway backlight and a single rain-soaked detective holding a closed umbrella in his right hand, pausing still inside the doorway frame for 3 seconds. High contrast cool interior shadows vs warm amber doorway. Negative: cropped doorframe, rushing at camera, extra people, speaking, glowing neon flares, captions.",
+        "veo-3": "Static 21:9 interior cinema shot, 8 seconds, 24fps. Inside a cool dark apartment entryway, the entire rectangular wooden doorframe sits cleanly framed center. 0-2s: Closed door stillness. 2-5s: Deadbolt clicks and door swings inward, pouring warm amber hallway backlight over a lone rain-soaked detective with a closed umbrella in his right hand. 5-8s: He pauses motionless in the doorway silhouette. Sound: brass deadbolt click, slow wooden hinge, faint rain dripping from umbrella, no dialogue, no music.",
+        "runway-gen-4": "Keyframe brief: Dark apartment hallway facing closed wooden door with full doorframe visible. Motion prompt: Locked static camera. The wooden door swings steadily inward, flooding the floor with warm amber light from the corridor as a rain-soaked man holding a closed umbrella stands still inside the doorway.",
+        "magi-2": "8-second static 21:9 dark interior shot keeping the entire rectangular wooden doorframe visible. 0-2s: Still closed door. 2-5s: Door swings smoothly inward, spilling warm amber corridor backlight around one rain-soaked detective holding a closed black umbrella in his right hand. 5-8s: He holds still inside the doorway for 3 full seconds without stepping forward or speaking. Audio: lock click, slow wood hinge, soft umbrella drips, complete musical silence."
+      },
+      "feasibility_warning": "Lean narrative profile. Keeping the camera static and full doorframe uncropped produces one of the highest first-pass usable rates across all tested architectures."
+    },
+    {
+      "sample_id": "sample-12-color-anchor-monochrome",
+      "title": "Single-Color Visual Anchor (Selective Saturation)",
+      "cinema_technique": "Graphic Exclusion List & Lone Prop Color Anchor",
+      "duration_sec": 8,
+      "aspect_ratio": "16:9",
+      "complexity_tier": "mid_complexity_short",
+      "scene_premise": "In a desaturated silver-graphite study room, a student slides a single bright vermilion bookmark between pages of an old hardcover atlas.",
+      "cinema_ir": {
+        "shot_sequence_timing": {
+          "duration_sec": 8,
+          "beats": [
+            "0-3s: overhead-angled desk shot, student's hands open heavy atlas pages in cool monochrome light",
+            "3-6s: right hand places one vivid vermilion ribbon bookmark neatly along the center spine",
+            "6-8s: hands close the front cover leaving only a 2cm vermilion ribbon tail protruding"
+          ]
+        },
+        "camera_optical_psychology": {
+          "shot_size": "High-Angle Close-Up",
+          "angle": "45-degree tabletop angle",
+          "optical_behavior": "Shallow focus isolating paper fiber and vermilion ribbon against soft silver-grey desk edge",
+          "primary_camera_move": "Locked static tabletop rig"
+        },
+        "screen_direction_topology": {
+          "screen_direction": "Atlas opens center-desk; ribbon aligns vertically down center fold",
+          "spatial_landmarks": [
+            "Worn oak desk corner",
+            "Monochrome metal desk lamp edge"
+          ]
+        },
+        "ownership_state_anchors": {
+          "character_count_lock": "Only one pair of hands visible; EXACTLY ONE vermilion ribbon bookmark",
+          "state_variants": [
+            "Ribbon remains the sole saturated color element before and after cover closes"
+          ]
+        },
+        "lighting_color_realism": {
+          "key_light_motivation": "Soft silver window side-light skimming textured paper grain",
+          "color_palette_anchor": "Cool silver-graphite monochrome palette with ONE saturated vermilion-red bookmark anchor"
+        },
+        "six_layer_soundscape": {
+          "dialogue_policy": "none",
+          "foreground_sfx": [
+            "Crisp thick paper page turn",
+            "Soft heavy hardcover close"
+          ],
+          "room_tone_ambience": "Quiet library room air",
+          "music_cue": "Silence"
+        },
+        "negative_performance_locks": {
+          "style_exclusions": [
+            "Not anime, not Pixar 3D, not vibrant full-color palette"
+          ],
+          "anti_cloning_and_reset": [
+            "No color bleeding onto hands or desk",
+            "No duplicate ribbons"
+          ],
+          "clean_frame_deliverable": "No text overlays, no watermarks"
+        }
+      },
+      "compiled_prompts": {
+        "seedance-2-5": "Locked static 45-degree tabletop close-up, 8 seconds, 16:9, silver-graphite desaturated noir look (not anime, not 3D cartoon). Every surface is cool silver monochrome except ONE vivid vermilion ribbon bookmark. 0-3s: A student's hands open a thick hardcover atlas on a worn desk under soft side window light. 3-6s: The right hand lays the single bright vermilion ribbon neatly along the center spine. 6-8s: Both hands close the heavy cover gently, leaving a short vermilion ribbon tail sticking cleanly from the bottom edge. No color bleed onto hands or desk; no duplicate ribbons. Audio: thick paper turn, soft book close, quiet library air, no speech, no music.",
+        "kling-3-0": "Positive: Static 16:9 45-degree close-up in desaturated silver-graphite noir tone where ONLY one vivid vermilion ribbon bookmark carries color. Hands open a heavy hardcover atlas, lay the single red ribbon neatly along the center crease, and gently close the cover leaving a short red tail protruding. Soft side window light showing paper texture. Negative: full color palette, color bleeding onto hands, duplicate ribbons, Pixar 3D, anime, captions.",
+        "veo-3": "Static 45-degree 16:9 tabletop close-up, 8 seconds, 24fps. Desaturated silver-graphite monochrome palette except for ONE saturated vermilion ribbon bookmark. 0-3s: Hands open an old hardcover atlas under soft side window light. 3-6s: Right hand places the lone bright vermilion ribbon neatly down the center spine. 6-8s: Hands close the thick cover gently, leaving only the red ribbon tail visible. Sound: crisp heavy paper turn, quiet padded book thud, silent library air, no speech, no music.",
+        "runway-gen-4": "Keyframe brief: Silver-graphite monochrome tabletop close-up of open vintage atlas with one vivid vermilion ribbon bookmark as the sole color accent. Motion prompt: Locked tabletop camera. Hands lay the single bright red ribbon smoothly into the center fold and close the heavy cover gently, leaving the red tail visible.",
+        "magi-2": "8-second locked 16:9 tabletop close-up in cool silver-graphite monochrome—not anime, not 3D cartoon—with ONE vivid vermilion ribbon bookmark as the sole saturated color. 0-3s: Hands open a thick atlas under soft window side-light. 3-6s: Right hand lays the single vermilion ribbon cleanly down the spine. 6-8s: Hands close the cover gently leaving a short vermilion tail protruding. Zero color bleed onto hands or desk. Audio: crisp paper turn, soft hardcover close, quiet library tone."
+      },
+      "feasibility_warning": "Mid-complexity look-lock shot. Writing explicit style exclusions ('not anime, not 3D cartoon') plus naming the single allowed color prevents models from re-colorizing skin and wood."
+    }
+  ]
+}

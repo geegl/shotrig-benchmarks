@@ -1,0 +1,326 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-11-27T10:00:04Z",
+  "methodology_url": "/methodology/usable-minute-cost-standard/",
+  "formula_display": "Cost per Usable Minute = (Total Direct Gen Spend Including All Retries / Approved Usable Seconds) * 60",
+  "zero_denominator_rule": "If a sequence yields 0 approved usable seconds, ShotRig reports status FAILED and null unit cost. Zero-denominator failures are never recorded as $0.",
+  "empirical_dataset": {
+    "dataset_name": "ShotRig Live AI Cinema Production Index (Higgsfield Open Projects)",
+    "platform_scope": "Higgsfield Open Community Projects only (single-platform production cohort; not global market share).",
+    "captured_at": "2026-11-22",
+    "sample_size_projects": 615,
+    "sample_size_generations": 615,
+    "sample_size_credits": 599,
+    "sample_size_duration_verified": 25,
+    "credits_include_static_assets_and_retries": true,
+    "single_platform_bias_disclosure": "All projects in this rolling index originate from public Higgsfield workspaces. Native wrappers (Soul, Cinema Studio) and featured backends (Seedance, Nano Banana, Seedream) carry structural platform bias and must not be cited as industry-wide model market share.",
+    "fake_zero_filtering_note": "Metadata fields meta.views='0' and meta.assets[0].duration_seconds=0.0 are scraper placeholder zeros. Per-minute burn rates are calculated strictly from projects with verified official.duration_seconds > 10s.",
+    "generations_quantiles": {
+      "sample_size": 615,
+      "min": 1.0,
+      "p25": 111.0,
+      "median": 267.0,
+      "mean": 520.5,
+      "p75": 631.0,
+      "p90": 1252.0,
+      "max": 7256.0
+    },
+    "platform_credits_quantiles": {
+      "sample_size": 599,
+      "min": 2.0,
+      "p25": 2022.0,
+      "median": 4819.0,
+      "mean": 9181.5,
+      "p75": 11102.0,
+      "p90": 23227.0,
+      "max": 140292.0
+    },
+    "verified_duration_anchors": [
+      {
+        "tier_tag": "lean_narrative",
+        "project_label": "Dominio",
+        "creator_handle": "@jun_pabon",
+        "official_duration_sec": 1311.9,
+        "total_generations": 746,
+        "total_platform_credits": 36736,
+        "generations_per_usable_min": 34.1,
+        "platform_credits_per_usable_min": 1680.1
+      },
+      {
+        "tier_tag": "lean_narrative",
+        "project_label": "One Day With Mr Otter",
+        "creator_handle": "@fotachu",
+        "official_duration_sec": 1330.0,
+        "total_generations": 725,
+        "total_platform_credits": 36218,
+        "generations_per_usable_min": 32.7,
+        "platform_credits_per_usable_min": 1633.9
+      },
+      {
+        "tier_tag": "lean_narrative",
+        "project_label": "El Poema Negro",
+        "creator_handle": "@antoniomartinez1980",
+        "official_duration_sec": 420.0,
+        "total_generations": 94,
+        "total_platform_credits": 5887,
+        "generations_per_usable_min": 13.4,
+        "platform_credits_per_usable_min": 841.0
+      },
+      {
+        "tier_tag": "mid_complexity_short",
+        "project_label": "Atropos",
+        "creator_handle": "@7artstudios",
+        "official_duration_sec": 525.8,
+        "total_generations": 627,
+        "total_platform_credits": 15026,
+        "generations_per_usable_min": 71.6,
+        "platform_credits_per_usable_min": 1714.8
+      },
+      {
+        "tier_tag": "mid_complexity_short",
+        "project_label": "DECRETUM",
+        "creator_handle": "@afifistudio",
+        "official_duration_sec": 435.9,
+        "total_generations": 641,
+        "total_platform_credits": 10261,
+        "generations_per_usable_min": 88.2,
+        "platform_credits_per_usable_min": 1412.3
+      },
+      {
+        "tier_tag": "mid_complexity_short",
+        "project_label": "The Patch",
+        "creator_handle": "@zhit",
+        "official_duration_sec": 350.0,
+        "total_generations": 654,
+        "total_platform_credits": 8237,
+        "generations_per_usable_min": 112.1,
+        "platform_credits_per_usable_min": 1412.1
+      },
+      {
+        "tier_tag": "high_craft_action_vfx",
+        "project_label": "Detour",
+        "creator_handle": "@aist",
+        "official_duration_sec": 678.4,
+        "total_generations": 6162,
+        "total_platform_credits": 140292,
+        "generations_per_usable_min": 545.0,
+        "platform_credits_per_usable_min": 12408.4
+      },
+      {
+        "tier_tag": "high_craft_action_vfx",
+        "project_label": "Charlie Boy",
+        "creator_handle": "@gabrielbosisio",
+        "official_duration_sec": 630.7,
+        "total_generations": 4726,
+        "total_platform_credits": 63494,
+        "generations_per_usable_min": 449.6,
+        "platform_credits_per_usable_min": 6040.7
+      },
+      {
+        "tier_tag": "high_craft_action_vfx",
+        "project_label": "I Hate Science",
+        "creator_handle": "@abz94",
+        "official_duration_sec": 263.8,
+        "total_generations": 1227,
+        "total_platform_credits": 25084,
+        "generations_per_usable_min": 279.1,
+        "platform_credits_per_usable_min": 5705.2
+      }
+    ]
+  },
+  "model_stack_distribution": [
+    {
+      "model_label": "Seedance 2.5",
+      "role": "video_gen",
+      "projects_used": 537,
+      "project_penetration_pct": 87.3,
+      "avg_share_when_used_pct": 35.9
+    },
+    {
+      "model_label": "Nano Banana Pro",
+      "role": "image_asset",
+      "projects_used": 449,
+      "project_penetration_pct": 73.0,
+      "avg_share_when_used_pct": 21.4
+    },
+    {
+      "model_label": "GPT Image 2.0",
+      "role": "image_asset",
+      "projects_used": 311,
+      "project_penetration_pct": 50.6,
+      "avg_share_when_used_pct": 13.6
+    },
+    {
+      "model_label": "Seedream 5.0 Pro",
+      "role": "image_asset",
+      "projects_used": 273,
+      "project_penetration_pct": 44.4,
+      "avg_share_when_used_pct": 15.4
+    },
+    {
+      "model_label": "Soul Cinematic",
+      "role": "image_asset",
+      "projects_used": 222,
+      "project_penetration_pct": 36.1,
+      "avg_share_when_used_pct": 14.7
+    },
+    {
+      "model_label": "Cinematic Video Editor",
+      "role": "workflow_editor",
+      "projects_used": 220,
+      "project_penetration_pct": 35.8,
+      "avg_share_when_used_pct": 2.5
+    },
+    {
+      "model_label": "Nano Banana 2",
+      "role": "image_asset",
+      "projects_used": 185,
+      "project_penetration_pct": 30.1,
+      "avg_share_when_used_pct": 10.9
+    },
+    {
+      "model_label": "Cinema Studio 4.0",
+      "role": "workflow_editor",
+      "projects_used": 183,
+      "project_penetration_pct": 29.8,
+      "avg_share_when_used_pct": 18.8
+    },
+    {
+      "model_label": "Seedance 2.0",
+      "role": "video_gen",
+      "projects_used": 162,
+      "project_penetration_pct": 26.3,
+      "avg_share_when_used_pct": 8.4
+    },
+    {
+      "model_label": "Cinematic Studio Soul Location",
+      "role": "workflow_editor",
+      "projects_used": 159,
+      "project_penetration_pct": 25.9,
+      "avg_share_when_used_pct": 10.5
+    },
+    {
+      "model_label": "Seedream 4.5",
+      "role": "image_asset",
+      "projects_used": 149,
+      "project_penetration_pct": 24.2,
+      "avg_share_when_used_pct": 8.7
+    },
+    {
+      "model_label": "Higgsfield Soul V2",
+      "role": "image_asset",
+      "projects_used": 123,
+      "project_penetration_pct": 20.0,
+      "avg_share_when_used_pct": 7.9
+    },
+    {
+      "model_label": "GPT Image 2.5",
+      "role": "image_asset",
+      "projects_used": 110,
+      "project_penetration_pct": 17.9,
+      "avg_share_when_used_pct": 4.6
+    },
+    {
+      "model_label": "Kling v3.0",
+      "role": "video_gen",
+      "projects_used": 97,
+      "project_penetration_pct": 15.8,
+      "avg_share_when_used_pct": 9.5
+    },
+    {
+      "model_label": "Cinematic Studio Soul Cast",
+      "role": "workflow_editor",
+      "projects_used": 79,
+      "project_penetration_pct": 12.8,
+      "avg_share_when_used_pct": 5.6
+    }
+  ],
+  "presets": [
+    {
+      "preset_id": "lean_narrative",
+      "label": "Lean Narrative / Controlled Shots",
+      "summary": "Slow-paced atmospheric or single-character narrative shorts with minimal camera whip, restrained cuts, and tight reference discipline.",
+      "gens_per_usable_min_low": 5.0,
+      "gens_per_usable_min_high": 49.6,
+      "default_gens_per_usable_min": 27.0,
+      "platform_credits_per_usable_min_low": 25.3,
+      "platform_credits_per_usable_min_high": 1680.1,
+      "recommended_retry_multiplier": 3.0,
+      "default_cost_per_attempt_usd": 0.45,
+      "typical_hitl_hours_per_finished_min": 1.5,
+      "typical_rights_clearance_usd_per_min": 25.0,
+      "typical_post_vfx_usd_per_min": 40.0,
+      "reference_anchor_projects": [
+        "Dominio",
+        "One Day With Mr Otter",
+        "El Poema Negro"
+      ]
+    },
+    {
+      "preset_id": "mid_complexity_short",
+      "label": "Mid-Complexity Narrative Short",
+      "summary": "Multi-character drama, sci-fi, or fantasy shorts requiring recurring location anchors, reverse shots, and state continuity across scenes.",
+      "gens_per_usable_min_low": 62.9,
+      "gens_per_usable_min_high": 145.9,
+      "default_gens_per_usable_min": 84.3,
+      "platform_credits_per_usable_min_low": 370.5,
+      "platform_credits_per_usable_min_high": 1714.8,
+      "recommended_retry_multiplier": 6.5,
+      "default_cost_per_attempt_usd": 0.55,
+      "typical_hitl_hours_per_finished_min": 3.5,
+      "typical_rights_clearance_usd_per_min": 60.0,
+      "typical_post_vfx_usd_per_min": 120.0,
+      "reference_anchor_projects": [
+        "Atropos",
+        "DECRETUM",
+        "The Patch"
+      ]
+    },
+    {
+      "preset_id": "high_craft_action_vfx",
+      "label": "High-Craft Action / VFX & Continuity Heavy",
+      "summary": "Festival-grade action, complex prop handoffs, aggressive camera motion, and strict character/state locks where trial-and-error burn explodes without pre-shot discipline.",
+      "gens_per_usable_min_low": 193.8,
+      "gens_per_usable_min_high": 545.0,
+      "default_gens_per_usable_min": 279.1,
+      "platform_credits_per_usable_min_low": 1838.9,
+      "platform_credits_per_usable_min_high": 12408.4,
+      "recommended_retry_multiplier": 15.0,
+      "default_cost_per_attempt_usd": 0.7,
+      "typical_hitl_hours_per_finished_min": 8.0,
+      "typical_rights_clearance_usd_per_min": 150.0,
+      "typical_post_vfx_usd_per_min": 300.0,
+      "reference_anchor_projects": [
+        "Detour",
+        "Charlie Boy",
+        "I Hate Science"
+      ]
+    }
+  ],
+  "cost_breakdown_categories": [
+    {
+      "key": "direct_generation",
+      "label": "Direct Generation Spend (Incl. Retries & Waste)",
+      "included_in_direct_gen": true,
+      "description": "Every paid video/image render attempt including discarded takes, keyframe look-dev, and upscales."
+    },
+    {
+      "key": "human_hitl_labor",
+      "label": "Director / Prompt / Edit Labor (HITL)",
+      "included_in_direct_gen": false,
+      "description": "Human hours spent writing beats, curating references, rerolling failed takes, and cutting the master."
+    },
+    {
+      "key": "rights_and_assets",
+      "label": "Music, Voice, Font & Likeness Clearance",
+      "included_in_direct_gen": false,
+      "description": "Licensed stock audio, talent likeness releases, commercial fonts, and cleared reference photography."
+    },
+    {
+      "key": "post_and_cleanup",
+      "label": "Compositing, Color, Lip-Sync & Cleanup",
+      "included_in_direct_gen": false,
+      "description": "External VFX paint-outs, DaVinci color matching, lip-sync re-timing, and M&E stem finishing."
+    }
+  ]
+}

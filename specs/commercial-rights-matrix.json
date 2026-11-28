@@ -1,0 +1,522 @@
+{
+  "schema_version": "2.0",
+  "generated_at": "2026-11-27T18:00:00Z",
+  "evidence_boundary_note": "All entries reflect publicly accessible Terms of Service, pricing pages, and official partner docs verified on the stated dates. Platform contracts change frequently; always re-verify live legal terms prior to signing client deliverables or paid media campaigns.",
+  "usco_2025_notice": "Commercial-use permission from an AI tool does NOT equal exclusive copyright ownership. Under US Copyright Office 2025 guidance, copyright protection applies only to perceptible human creative expression; raw prompt-generated footage is not automatically registrable.",
+  "platform_disclosure_rules": [
+    {
+      "platform": "YouTube",
+      "commercial_disclosure": "Check Paid Promotion in video settings for sponsorships, free plans, or affiliate links.",
+      "ai_disclosure": "Enable Attributes -> Altered or synthetic content for realistic synthetic scenes, voices, or likenesses.",
+      "common_trap": "Listing #affiliate only in the description does not replace in-video disclosure or platform flags.",
+      "last_verified_at": "2026-11-20"
+    },
+    {
+      "platform": "Instagram",
+      "commercial_disclosure": "Apply the Paid Partnership label for sponsored posts, gifted plans, and Reels/Posts with affiliate links.",
+      "ai_disclosure": "Retain or enable the Meta AI Info label (separate from Paid Partnership).",
+      "common_trap": "Treating affiliate links with zero conversions so far as non-commercial.",
+      "last_verified_at": "2026-11-20"
+    },
+    {
+      "platform": "TikTok",
+      "commercial_disclosure": "Enable Commercial Content Disclosure Toggle (updated Oct 2026) and name the product in-frame or copy.",
+      "ai_disclosure": "Apply the AI-generated content label (irreversible after posting) for realistic synthetic visuals or voices.",
+      "common_trap": "Confusing organic commercial disclosure with paid ad/Spark Ads clearance when affiliate contracts ban paid ads.",
+      "last_verified_at": "2026-11-20"
+    }
+  ],
+  "tools": [
+    {
+      "slug": "higgsfield",
+      "name": "Higgsfield",
+      "vendor": "Higgsfield Inc.",
+      "category": "workflow_platform",
+      "official_home_url": "https://higgsfield.ai",
+      "last_verified_at": "2026-11-20",
+      "pricing_summary": {
+        "pricing_model": "credits_subscription",
+        "est_tier_band": "Tiered monthly/annual subscriptions (varies rapidly by active backend model & promo)",
+        "official_pricing_url": "https://higgsfield.ai/pricing",
+        "pricing_disclaimer": "AI video pricing changes frequently as new models launch. Check official pricing page for live rates."
+      },
+      "commercial_rights": {
+        "free_tier_commercial": "conditional",
+        "paid_tier_commercial": "yes",
+        "watermark_free_on_paid": "yes",
+        "client_delivery_allowed": "yes",
+        "ownership_summary": "Does not claim ownership of inputs/outputs; commercial use and client delivery permitted; export rights survive cancellation.",
+        "key_caveat": "Non-exclusive output; strict ban on depicting real individuals without authorization; underlying model limits still apply.",
+        "tos_url": "https://higgsfield.ai/terms-of-use",
+        "tos_effective_date": "2026-10-23"
+      },
+      "training_policy": {
+        "default_status": "trains_by_default",
+        "opt_out_tier": "Enterprise custom contract only (consumer tiers do not inherit Enterprise no-train clauses)",
+        "confidential_client_risk": "high",
+        "privacy_caveat": "Standard ToS 4.4/5.1 allows platform to train and improve models on user inputs and outputs. Do not upload NDA client footage on standard plans."
+      },
+      "disclosure_traps": [
+        "Standard plan training rights cannot be overridden by citing Enterprise privacy marketing.",
+        "Affiliate Exhibit A bans ALL paid ads (including ads to landing pages that redirect to affiliate links).",
+        "Annual/quarterly referred plans accrue affiliate commission monthly over 12/3 installments, not upfront."
+      ],
+      "affiliate": {
+        "has_public_program": "yes",
+        "tracked_link_id": "lnk_tool_higgsfield",
+        "commission_summary": "10% to 25% tiered by lifetime referral revenue (12-month earning window on Personal/Team/Scale subs; excludes API/Enterprise).",
+        "attribution_and_payout_note": "Primary Homepage Referral URL only (deep links invalid); same-session signup + purchase within 15 days; 60-day hold; $50 bank transfer only.",
+        "paid_ads_banned": true
+      },
+      "changelog": [
+        {
+          "date": "2026-11-20",
+          "field": "commercial_rights & affiliate",
+          "summary": "Verified ToS (2026-10-23) input-training clause and Exhibit A (2026-11-13) paid-ads ban plus bank-only $50 payout.",
+          "source_url": "https://higgsfield.ai/terms-of-use"
+        }
+      ]
+    },
+    {
+      "slug": "seedance-2-5",
+      "name": "Seedance 2.5",
+      "vendor": "ByteDance / Volcengine (and authorized wrappers)",
+      "category": "video_gen",
+      "official_home_url": "https://www.volcengine.com",
+      "last_verified_at": "2026-11-27",
+      "pricing_summary": {
+        "pricing_model": "hybrid_api_and_sub",
+        "est_tier_band": "Pay-per-generation API or bundled inside partner workspaces (e.g., Higgsfield / Dreamina)",
+        "official_pricing_url": "https://www.volcengine.com/product/doubao",
+        "pricing_disclaimer": "Model access and effective per-clip spend vary sharply across direct API vs third-party creative suites."
+      },
+      "commercial_rights": {
+        "free_tier_commercial": "unknown",
+        "paid_tier_commercial": "conditional",
+        "watermark_free_on_paid": "yes",
+        "client_delivery_allowed": "conditional",
+        "ownership_summary": "Commercial rights depend on the contracting wrapper or enterprise API agreement (Volcengine Enterprise vs consumer app vs aggregator).",
+        "key_caveat": "Using Seedance inside an aggregator workspace does not override upstream model licensing or likeness clearance duties.",
+        "tos_url": "https://www.volcengine.com/docs",
+        "tos_effective_date": null
+      },
+      "training_policy": {
+        "default_status": "enterprise_no_train",
+        "opt_out_tier": "Verify per distribution channel (direct Enterprise API vs consumer/aggregator ToS)",
+        "confidential_client_risk": "medium",
+        "privacy_caveat": "Data retention and training opt-out are governed by the host platform you sign with; verify before uploading unreleased IP."
+      },
+      "disclosure_traps": [
+        "Confusing Higgsfield's workspace ToS with direct ByteDance/Volcengine API enterprise guarantees.",
+        "Native audio/lip-sync cannot guarantee frame-accurate dialogue sync without post-production verification."
+      ],
+      "affiliate": {
+        "has_public_program": "unverified",
+        "tracked_link_id": "lnk_tool_seedance",
+        "commission_summary": "No standalone global cash creator affiliate verified for direct Seedance endpoints.",
+        "attribution_and_payout_note": "Monetize via approved partner platforms (e.g., Higgsfield) when explicitly allowed.",
+        "paid_ads_banned": null
+      },
+      "changelog": [
+        {
+          "date": "2026-11-27",
+          "field": "initial_audit",
+          "summary": "Logged multi-channel distribution boundary (direct Volcengine API vs aggregator wrappers) and 12-asset / 15s engineering ceiling.",
+          "source_url": "https://www.volcengine.com"
+        }
+      ]
+    },
+    {
+      "slug": "kling-3-0",
+      "name": "Kling v3.0",
+      "vendor": "Kuaishou Technology",
+      "category": "video_gen",
+      "official_home_url": "https://klingai.com",
+      "last_verified_at": "2026-11-27",
+      "pricing_summary": {
+        "pricing_model": "hybrid_api_and_sub",
+        "est_tier_band": "Entry paid memberships from ~USD 10/mo up to Pro/Premier/Ultra tiers; metered API also available",
+        "official_pricing_url": "https://klingai.com/membership/membership-plan",
+        "pricing_disclaimer": "Credit consumption scales by resolution, duration, and audio toggle; check Kling dashboard for live pricing."
+      },
+      "commercial_rights": {
+        "free_tier_commercial": "no",
+        "paid_tier_commercial": "yes",
+        "watermark_free_on_paid": "yes",
+        "client_delivery_allowed": "yes",
+        "ownership_summary": "Active paid memberships and API paid service lift commercial restrictions and allow watermark removal for client work and ads.",
+        "key_caveat": "Free tier strictly prohibits commercial use. Standalone top-up packs without an active paid membership may not inherit full commercial perks.",
+        "tos_url": "https://klingai.com/terms-of-service",
+        "tos_effective_date": null
+      },
+      "training_policy": {
+        "default_status": "trains_by_default",
+        "opt_out_tier": "No self-serve consumer opt-out documented; verify custom enterprise API terms",
+        "confidential_client_risk": "high",
+        "privacy_caveat": "General ToS reserves rights to process inputs and usage data for training and improving AI/ML models; users are barred from training competing models on outputs."
+      },
+      "disclosure_traps": [
+        "Exporting a free-tier clip and cropping the watermark violates commercial terms.",
+        "Buying standalone top-ups without maintaining an active membership tier can create commercial clearance gaps."
+      ],
+      "affiliate": {
+        "has_public_program": "unverified",
+        "tracked_link_id": "lnk_tool_kling",
+        "commission_summary": "Verify live partner portal terms before publishing cash commission claims.",
+        "attribution_and_payout_note": "Outbound link falls back to official Kling pricing page until partner approval is confirmed.",
+        "paid_ads_banned": null
+      },
+      "changelog": [
+        {
+          "date": "2026-11-27",
+          "field": "commercial_rights & training_policy",
+          "summary": "Verified Free non-commercial ban, Paid Membership/API commercial clearance, and platform training clause.",
+          "source_url": "https://klingai.com/terms-of-service"
+        }
+      ]
+    },
+    {
+      "slug": "magi-2",
+      "name": "MAGI 2",
+      "vendor": "Sand.ai",
+      "category": "video_gen",
+      "official_home_url": "https://sand.ai",
+      "last_verified_at": "2026-11-27",
+      "pricing_summary": {
+        "pricing_model": "api_per_second",
+        "est_tier_band": "Reported native API launch band around USD 0.08/sec for 1080p (4s to 30s clips, audio included)",
+        "official_pricing_url": "https://sand.ai",
+        "pricing_disclaimer": "Recently launched (Nov 2026); API reseller margins and open-weights release timelines are actively evolving."
+      },
+      "commercial_rights": {
+        "free_tier_commercial": "unknown",
+        "paid_tier_commercial": "conditional",
+        "watermark_free_on_paid": "yes",
+        "client_delivery_allowed": "conditional",
+        "ownership_summary": "Prior MAGI-1 weights shipped under Apache 2.0; MAGI 2 (480B MoE) currently ships primarily via commercial API while open-weights license is pending.",
+        "key_caveat": "Do not assume MAGI-1's Apache 2.0 terms automatically cover hosted MAGI 2 API or third-party router terms until final weights license publishes.",
+        "tos_url": "https://sand.ai",
+        "tos_effective_date": null
+      },
+      "training_policy": {
+        "default_status": "unknown",
+        "opt_out_tier": "Check specific API host (direct Sand.ai vs third-party router data retention terms)",
+        "confidential_client_risk": "medium",
+        "privacy_caveat": "Hosted third-party API wrappers carry separate logging and retention terms from direct Sand.ai enterprise agreements."
+      },
+      "disclosure_traps": [
+        "Conflating MAGI-1 Apache 2.0 open-weights licensing with hosted MAGI 2 reseller API terms.",
+        "Assuming 30-second single-pass generation eliminates shot-level retry burn without benchmark verification."
+      ],
+      "affiliate": {
+        "has_public_program": "no",
+        "tracked_link_id": "lnk_tool_magi2",
+        "commission_summary": "No official direct cash affiliate program verified at launch.",
+        "attribution_and_payout_note": "Links directly to official Sand.ai homepage.",
+        "paid_ads_banned": null
+      },
+      "changelog": [
+        {
+          "date": "2026-11-27",
+          "field": "launch_entry",
+          "summary": "Added MAGI 2 (Nov 2026 launch: 480B MoE, up to 30s native 1080p + audio, ~USD 0.08/s API band).",
+          "source_url": "https://sand.ai"
+        }
+      ]
+    },
+    {
+      "slug": "veo-3",
+      "name": "Google Veo 3",
+      "vendor": "Google DeepMind / Google Cloud",
+      "category": "video_gen",
+      "official_home_url": "https://cloud.google.com/vertex-ai/generative-ai/docs/video/overview",
+      "last_verified_at": "2026-11-27",
+      "pricing_summary": {
+        "pricing_model": "api_per_second",
+        "est_tier_band": "Usage-based per generated second (Fast ~USD 0.10-0.12/s; Standard with audio ~USD 0.40/s)",
+        "official_pricing_url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+        "pricing_disclaimer": "Rates vary by Fast vs Standard tier, resolution, and native audio; check Vertex AI live pricing."
+      },
+      "commercial_rights": {
+        "free_tier_commercial": "no",
+        "paid_tier_commercial": "yes",
+        "watermark_free_on_paid": "yes",
+        "client_delivery_allowed": "yes",
+        "ownership_summary": "Vertex AI and paid Gemini API grant commercial rights to outputs plus Google Cloud enterprise IP indemnification on eligible Vertex AI workloads.",
+        "key_caveat": "Outputs embed C2PA Content Credentials / SynthID provenance markers; consumer web interfaces do not share Vertex AI enterprise terms.",
+        "tos_url": "https://cloud.google.com/terms/service-terms",
+        "tos_effective_date": null
+      },
+      "training_policy": {
+        "default_status": "no_train_default",
+        "opt_out_tier": "No training by default on Vertex AI and paid Gemini API (Google Cloud enterprise isolation)",
+        "confidential_client_risk": "low",
+        "privacy_caveat": "Strongest studio privacy posture when accessed via Vertex AI / paid API; avoid consumer web previews for NDA client assets."
+      },
+      "disclosure_traps": [
+        "Assuming free AI Studio/consumer previews inherit Vertex AI zero-training and IP indemnity terms.",
+        "Attempting to strip C2PA / SynthID provenance metadata in violation of platform or regulatory rules."
+      ],
+      "affiliate": {
+        "has_public_program": "no",
+        "tracked_link_id": "lnk_tool_veo3",
+        "commission_summary": "No direct creator cash affiliate program.",
+        "attribution_and_payout_note": "Links directly to official Google Cloud Vertex AI documentation and pricing.",
+        "paid_ads_banned": null
+      },
+      "changelog": [
+        {
+          "date": "2026-11-27",
+          "field": "commercial_rights & training_policy",
+          "summary": "Verified Vertex AI no-training default, enterprise IP indemnity scope, C2PA watermarking, and per-second API pricing band.",
+          "source_url": "https://cloud.google.com/vertex-ai/generative-ai/pricing"
+        }
+      ]
+    },
+    {
+      "slug": "runway-gen-4",
+      "name": "Runway Gen-4",
+      "vendor": "Runway AI, Inc.",
+      "category": "video_gen",
+      "official_home_url": "https://runwayml.com",
+      "last_verified_at": "2026-11-27",
+      "pricing_summary": {
+        "pricing_model": "credits_subscription",
+        "est_tier_band": "Paid tiers ~USD 12-95/mo (Standard / Pro / Max); metered API billed separately",
+        "official_pricing_url": "https://runwayml.com/pricing",
+        "pricing_disclaimer": "Per-second burn varies across Gen-4 Turbo vs Gen-4.5 flagship; verify live rates on Runway pricing page."
+      },
+      "commercial_rights": {
+        "free_tier_commercial": "conditional",
+        "paid_tier_commercial": "yes",
+        "watermark_free_on_paid": "yes",
+        "client_delivery_allowed": "yes",
+        "ownership_summary": "Users retain ownership and rights to uploaded inputs and generated outputs; paid tiers allow commercial ads, client work, and monetized video without watermarks.",
+        "key_caveat": "Free tier outputs carry watermarks and resolution limits unsuitable for commercial client masters.",
+        "tos_url": "https://runwayml.com/terms-of-use",
+        "tos_effective_date": null
+      },
+      "training_policy": {
+        "default_status": "trains_by_default",
+        "opt_out_tier": "Enterprise plans and custom API contracts include explicit contractual no-training guarantees",
+        "confidential_client_risk": "high",
+        "privacy_caveat": "Standard consumer tiers (Free/Standard/Pro/Max) permit Runway to use inputs and outputs to train and improve models."
+      },
+      "disclosure_traps": [
+        "Assuming a Pro or Max individual subscription disables model training on NDA agency footage.",
+        "Treating Gen-4 Turbo preview costs as equivalent to flagship Gen-4.5 final-delivery burn."
+      ],
+      "affiliate": {
+        "has_public_program": "unverified",
+        "tracked_link_id": "lnk_tool_runway",
+        "commission_summary": "Check current Runway partner portal availability; no unverified cash rate claimed.",
+        "attribution_and_payout_note": "Links to official Runway pricing page.",
+        "paid_ads_banned": null
+      },
+      "changelog": [
+        {
+          "date": "2026-11-27",
+          "field": "commercial_rights & training_policy",
+          "summary": "Verified paid commercial clearance and consumer-tier training policy vs Enterprise no-training boundary.",
+          "source_url": "https://runwayml.com/terms-of-use"
+        }
+      ]
+    },
+    {
+      "slug": "minimax-h3",
+      "name": "MiniMax H3 / Hailuo",
+      "vendor": "MiniMax",
+      "category": "video_gen",
+      "official_home_url": "https://hailuoai.video",
+      "last_verified_at": "2026-11-27",
+      "pricing_summary": {
+        "pricing_model": "hybrid_api_and_sub",
+        "est_tier_band": "Web subscriptions ~USD 15-216/mo (annual discounts available) or pay-as-you-go MiniMax API",
+        "official_pricing_url": "https://hailuoai.video/subscribe",
+        "pricing_disclaimer": "Subscription bundles and API per-second rates update frequently; confirm on official MiniMax/Hailuo page."
+      },
+      "commercial_rights": {
+        "free_tier_commercial": "no",
+        "paid_tier_commercial": "yes",
+        "watermark_free_on_paid": "yes",
+        "client_delivery_allowed": "yes",
+        "ownership_summary": "Paid tiers unlock watermark-free downloads and commercial utilization subject to content guidelines; Free tier is watermarked and restricted to personal testing.",
+        "key_caveat": "Raw AI outputs carry standard jurisdiction-dependent copyright registration limits.",
+        "tos_url": "https://hailuoai.video/terms",
+        "tos_effective_date": null
+      },
+      "training_policy": {
+        "default_status": "trains_by_default",
+        "opt_out_tier": "Review direct MiniMax enterprise API terms for strict data isolation",
+        "confidential_client_risk": "medium",
+        "privacy_caveat": "Consumer web app terms allow service improvement processing; avoid uploading confidential unreleased client assets on consumer tiers."
+      },
+      "disclosure_traps": [
+        "Using watermarked Free-tier clips in commercial pitch reels or paid social ads.",
+        "Treating consumer web unlimited-queue tiers as equivalent to guaranteed API throughput."
+      ],
+      "affiliate": {
+        "has_public_program": "unverified",
+        "tracked_link_id": "lnk_tool_minimax",
+        "commission_summary": "No verified public cash creator affiliate terms logged.",
+        "attribution_and_payout_note": "Links directly to official Hailuo subscription page.",
+        "paid_ads_banned": null
+      },
+      "changelog": [
+        {
+          "date": "2026-11-27",
+          "field": "initial_audit",
+          "summary": "Logged Free vs Paid commercial/watermark split and consumer vs enterprise API privacy boundary.",
+          "source_url": "https://hailuoai.video/terms"
+        }
+      ]
+    },
+    {
+      "slug": "heygen",
+      "name": "HeyGen",
+      "vendor": "HeyGen Technology Inc.",
+      "category": "avatar_video",
+      "official_home_url": "https://www.heygen.com",
+      "last_verified_at": "2026-11-20",
+      "pricing_summary": {
+        "pricing_model": "tiered_subscription",
+        "est_tier_band": "Tiered creator/team monthly & annual subscriptions plus Enterprise",
+        "official_pricing_url": "https://www.heygen.com/pricing",
+        "pricing_disclaimer": "Avatar minutes and 4K export limits vary by active tier; verify live pricing on HeyGen."
+      },
+      "commercial_rights": {
+        "free_tier_commercial": "no",
+        "paid_tier_commercial": "yes",
+        "watermark_free_on_paid": "yes",
+        "client_delivery_allowed": "yes",
+        "ownership_summary": "Paid plans permit commercial marketing and client deliverables using cleared likenesses and voices.",
+        "key_caveat": "Strict consent verification required for custom digital twins and real-person voice clones.",
+        "tos_url": "https://www.heygen.com/terms",
+        "tos_effective_date": null
+      },
+      "training_policy": {
+        "default_status": "enterprise_no_train",
+        "opt_out_tier": "Verify Enterprise security addendum for strict zero-retention/no-train commitments",
+        "confidential_client_risk": "medium",
+        "privacy_caveat": "Confirm likeness retention and deletion controls before onboarding client executives."
+      },
+      "disclosure_traps": [
+        "Geniverse affiliate program targets original video creators (typically 5K+ followers) and rejects pure SEO/Blog sites.",
+        "Commission earning window is 6 months (not lifetime), with Paid Search strictly banned."
+      ],
+      "affiliate": {
+        "has_public_program": "yes",
+        "tracked_link_id": "lnk_tool_heygen",
+        "commission_summary": "20% (<100 conversions), 25% (100-299), 30% (300+) for a 6-month window (upgrades apply to new referrals only).",
+        "attribution_and_payout_note": "30-day click window; 60-day refund verification; $100 minimum via PayPal.",
+        "paid_ads_banned": true
+      },
+      "changelog": [
+        {
+          "date": "2026-11-20",
+          "field": "affiliate",
+          "summary": "Verified Geniverse 20-30% 6-month window, 5K+ video creator eligibility, and Paid Search ban.",
+          "source_url": "https://www.heygen.com/geniverse/affiliate-program"
+        }
+      ]
+    },
+    {
+      "slug": "synthesia",
+      "name": "Synthesia",
+      "vendor": "Synthesia Limited",
+      "category": "avatar_video",
+      "official_home_url": "https://www.synthesia.io",
+      "last_verified_at": "2026-11-20",
+      "pricing_summary": {
+        "pricing_model": "tiered_subscription",
+        "est_tier_band": "Starter / Creator subscriptions plus Enterprise custom seats",
+        "official_pricing_url": "https://www.synthesia.io/pricing",
+        "pricing_disclaimer": "Check live Synthesia pricing for minute allowances and Enterprise seat terms."
+      },
+      "commercial_rights": {
+        "free_tier_commercial": "no",
+        "paid_tier_commercial": "yes",
+        "watermark_free_on_paid": "yes",
+        "client_delivery_allowed": "yes",
+        "ownership_summary": "Paid plans cover commercial training, corporate comms, and client deliverables within acceptable use.",
+        "key_caveat": "Marketing creatives for affiliate promotion require official brand approval under Section 4.4.",
+        "tos_url": "https://www.synthesia.io/terms/terms-of-service",
+        "tos_effective_date": null
+      },
+      "training_policy": {
+        "default_status": "enterprise_no_train",
+        "opt_out_tier": "Enterprise compliance controls (SOC 2 / GDPR) govern corporate workspace isolation",
+        "confidential_client_risk": "low",
+        "privacy_caveat": "Review corporate DPA before uploading proprietary scripts or executive likenesses."
+      },
+      "disclosure_traps": [
+        "Affiliate contract supports clawbacks on refunds/chargebacks and forfeits commissions on brand-bidding violations.",
+        "Requires conspicuous commercial disclosure (Section 5.6) and bans coupon/cashback sites."
+      ],
+      "affiliate": {
+        "has_public_program": "yes",
+        "tracked_link_id": "lnk_tool_synthesia",
+        "commission_summary": "25% net revenue on Starter/Creator plans for 12 months from first qualifying purchase.",
+        "attribution_and_payout_note": "60-day last-click cookie via Rewardful; new customers only; >$30 USD payout threshold; clawbacks apply.",
+        "paid_ads_banned": true
+      },
+      "changelog": [
+        {
+          "date": "2026-11-20",
+          "field": "affiliate",
+          "summary": "Verified 25% 12-month net commission, 60-day last-click Rewardful tracking, and brand-bidding/coupon bans.",
+          "source_url": "https://www.synthesia.io/partners/affiliates"
+        }
+      ]
+    },
+    {
+      "slug": "tapnow",
+      "name": "TapNow",
+      "vendor": "Tamar AI Inc.",
+      "category": "workflow_platform",
+      "official_home_url": "https://tapnow.ai",
+      "last_verified_at": "2026-11-20",
+      "pricing_summary": {
+        "pricing_model": "credits_subscription",
+        "est_tier_band": "Creative OS subscription tiers (varies by active underlying model)",
+        "official_pricing_url": "https://tapnow.ai",
+        "pricing_disclaimer": "Check live TapNow workspace pricing; underlying model surcharges vary."
+      },
+      "commercial_rights": {
+        "free_tier_commercial": "conditional",
+        "paid_tier_commercial": "conditional",
+        "watermark_free_on_paid": "yes",
+        "client_delivery_allowed": "conditional",
+        "ownership_summary": "Generated Content License v1.1 covers only officially enabled, commercially reviewed models with valid export-time project certificates.",
+        "key_caveat": "Never assume a subscription grants blanket commercial clearance for every integrated model; stock-library resale and model training are prohibited.",
+        "tos_url": "https://tapnow.ai",
+        "tos_effective_date": "2026-08-10"
+      },
+      "training_policy": {
+        "default_status": "unknown",
+        "opt_out_tier": "Upstream model provider terms take precedence over aggregator defaults",
+        "confidential_client_risk": "medium",
+        "privacy_caveat": "Because upstream model special terms override platform terms, verify each backend model before uploading client IP."
+      },
+      "disclosure_traps": [
+        "Export certificates are not copyright registrations or third-party infringement indemnities.",
+        "Aggregator subscriptions do not erase upstream model restrictions."
+      ],
+      "affiliate": {
+        "has_public_program": "unverified",
+        "tracked_link_id": "lnk_tool_tapnow",
+        "commission_summary": "No public cash affiliate contract located as of 2026-11-20.",
+        "attribution_and_payout_note": "Links directly to official TapNow site.",
+        "paid_ads_banned": null
+      },
+      "changelog": [
+        {
+          "date": "2026-11-20",
+          "field": "commercial_rights",
+          "summary": "Verified ToS 5-6 and Generated Content License v1.1 (2026-08-10) reviewed-model restriction.",
+          "source_url": "https://tapnow.ai"
+        }
+      ]
+    }
+  ]
+}
